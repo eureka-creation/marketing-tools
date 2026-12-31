@@ -1051,7 +1051,7 @@
     }
 
     .ga-scroll svg {
-      min-width: 900px;
+      min-width: 1020px;
     }
 
     .ga-footnote {
@@ -2588,7 +2588,7 @@
         }
       }
 
-      // Google Analytics "Shopping Behavior Analysis"-style pure inline SVG funnel (7 columns)
+      // Google Analytics-style pure inline SVG funnel (8 columns including LP 流量 / LPV)
       function renderGAFunnelChart(m) {
         const isActual = state.calcMode === "actual";
         const baseImpr = state.gaBase === "impressions";
@@ -2603,8 +2603,6 @@
           denom > 0
             ? overallLabel + overallPct.toFixed(baseImpr ? 3 : 2) + "%"
             : overallLabel + "—";
-
-        const clickToLeadRate = m.clicks > 0 ? (m.leads / m.clicks) * 100 : 0;
 
         const stages = [
           {
@@ -2623,6 +2621,15 @@
             displayCount: fmtNum(Math.round(m.clicks)),
             costLabel: "CPC",
             costVal: m.clicks > 0 ? fmtMoney(m.cpc, state.currency === "USD" ? 2 : 1) : "—",
+            highlightCost: false
+          },
+          {
+            title: "LP 流量",
+            sub: "LPV",
+            count: m.lpv,
+            displayCount: fmtNum(Math.round(m.lpv)),
+            costLabel: "每到頁",
+            costVal: m.lpv > 0 ? fmtMoney(m.cplpv, state.currency === "USD" ? 2 : 1) : "—",
             highlightCost: false
           },
           {
@@ -2675,22 +2682,23 @@
 
         const transitions = [
           { convLabel: "CTR", dropLabel: "未點擊", rate: m.rates.ctr, rateDecimals: 2 },
-          { convLabel: "登記率", dropLabel: "未登記", rate: clickToLeadRate, rateDecimals: 1, showLpvDiag: true },
+          { convLabel: "到頁率", dropLabel: "未到頁/跳出", rate: m.rates.lpvrate, rateDecimals: 1 },
+          { convLabel: "登記率", dropLabel: "到頁未登記", rate: m.rates.optin, rateDecimals: 1 },
           { convLabel: "出席率", dropLabel: "未出席", dropSub: "No-show", rate: m.rates.showup, rateDecimals: 1 },
           { convLabel: "留尾率", dropLabel: "中途離場", rate: m.rates.stay, rateDecimals: 1 },
           { convLabel: "預約率", dropLabel: "未點 Offer", rate: m.rates.booking, rateDecimals: 1 },
           { convLabel: "成交率", dropLabel: "未成交", rate: m.rates.close, rateDecimals: 1 }
         ];
 
-        const numCols = stages.length; // 7
-        const numGaps = numCols - 1;   // 6
+        const numCols = stages.length; // 8
+        const numGaps = numCols - 1;   // 7
 
-        // Comfortable balanced SVG geometry for 7 columns
-        const W = 1100;
+        // Balanced SVG geometry for 8 columns
+        const W = 1240;
         const H = 408;
-        const padX = 22;
-        const colW = 104;
-        const gapW = (W - padX * 2 - colW * numCols) / numGaps; // ~54.67
+        const padX = 20;
+        const colW = 100;
+        const gapW = (W - padX * 2 - colW * numCols) / numGaps; // ~57.14
         const chartTop = 128;
         const chartBottom = 294;
         const chartH = chartBottom - chartTop;
@@ -2708,7 +2716,7 @@
         const colX = (i) => padX + i * (colW + gapW);
         const colTopY = (i) => chartBottom - barHeight(stages[i].count);
 
-        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" role="img" aria-label="7 層行為轉化與流失漏斗">`;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" role="img" aria-label="8 層行為轉化與流失漏斗">`;
 
         svg += `
           <defs>
@@ -2776,40 +2784,42 @@
 
           // Header block above chart
           svg += `<rect x="${x}" y="8" width="${colW}" height="108" rx="10" fill="${st.highlightCost ? '#eef2ff' : '#ffffff'}" stroke="${st.highlightCost ? '#c7d2fe' : '#e2e8f0'}" stroke-width="1.2" />`;
-          svg += `<text x="${cx}" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${st.title}</text>`;
-          svg += `<text x="${cx}" y="40" text-anchor="middle" font-size="9.8" font-weight="500" fill="#64748b">${st.sub}</text>`;
-          const countFontSize = st.displayCount.length >= 8 ? 16 : (st.displayCount.length >= 7 ? 17.5 : 19.5);
+          svg += `<text x="${cx}" y="27" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f172a">${st.title}</text>`;
+          svg += `<text x="${cx}" y="40" text-anchor="middle" font-size="9.6" font-weight="500" fill="#64748b">${st.sub}</text>`;
+          const countFontSize = st.displayCount.length >= 8 ? 15.5 : (st.displayCount.length >= 7 ? 17 : 19);
           svg += `<text x="${cx}" y="66" text-anchor="middle" font-size="${countFontSize}" font-weight="800" fill="${st.isFinal ? '#059669' : '#0f172a'}" style="font-variant-numeric:tabular-nums;">${st.displayCount}</text>`;
 
           // % of base (Impressions, Clicks, or Leads)
           let pctText = "—";
           if (baseImpr) {
             if (denom > 0) {
-              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i === 0 ? 0 : (i >= 4 ? 3 : 2)) + "%";
+              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i === 0 ? 0 : (i >= 5 ? 3 : 2)) + "%";
             }
           } else if (baseClicks) {
             if (i === 0) {
               pctText = "來源曝光";
             } else if (denom > 0) {
-              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i >= 5 ? 2 : 1) + "%";
+              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i >= 6 ? 2 : 1) + "%";
             }
           } else {
             if (i === 0) {
               pctText = "來源曝光";
             } else if (i === 1) {
               pctText = "來源點擊";
+            } else if (i === 2) {
+              pctText = "來源到頁";
             } else if (denom > 0) {
-              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i >= 5 ? 2 : 1) + "%";
+              pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i >= 6 ? 2 : 1) + "%";
             }
           }
-          svg += `<text x="${cx}" y="82" text-anchor="middle" font-size="9.6" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${pctText}</text>`;
+          svg += `<text x="${cx}" y="82" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${pctText}</text>`;
 
           // Unit cost pill inside column header
           const costBg = st.highlightCost ? "#4f46e5" : "#f1f5f9";
           const costFg = st.highlightCost ? "#ffffff" : "#334155";
           svg += `
             <rect x="${cx - 45}" y="90" width="90" height="20" rx="10" fill="${costBg}" />
-            <text x="${cx}" y="103.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="${costFg}" style="font-variant-numeric:tabular-nums;">${st.costLabel} ${st.costVal}</text>
+            <text x="${cx}" y="103.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="${costFg}" style="font-variant-numeric:tabular-nums;">${st.costLabel} ${st.costVal}</text>
           `;
 
           // Column bar
@@ -2818,7 +2828,7 @@
           svg += `<rect x="${x}" y="${topY}" width="${colW}" height="${Math.min(4, bh)}" rx="2" fill="#ffffff" opacity="0.28" />`;
           // Bar value inside bar
           if (bh >= 26) {
-            const barFontSize = st.displayCount.length >= 7 ? 10.5 : 11.5;
+            const barFontSize = st.displayCount.length >= 7 ? 10 : 11.2;
             svg += `<text x="${cx}" y="${topY + bh / 2 + 4}" text-anchor="middle" font-size="${barFontSize}" font-weight="800" fill="#ffffff" style="font-variant-numeric:tabular-nums;">${st.displayCount}</text>`;
           }
         });
@@ -2843,11 +2853,10 @@
           svg += `<polygon points="${midX - 5},${chartBottom + 18} ${midX + 5},${chartBottom + 18} ${midX},${chartBottom + 26}" fill="${stemColor}" />`;
 
           // Abandonment card box
-          const hasLpvLine = Boolean(tr.showLpvDiag);
-          const boxW = hasLpvLine ? 124 : 98;
+          const boxW = 98;
           const boxX = midX - boxW / 2;
           const boxY = chartBottom + 30;
-          const boxH = hasLpvLine ? 80 : 74;
+          const boxH = 74;
           const cardBg = isMissingImpr ? "#f8fafc" : (isAnomaly ? "#fffbeb" : "#fef2f2");
           const cardBorder = isMissingImpr ? "#e2e8f0" : (isAnomaly ? "#fde68a" : "#fecaca");
           const titleColor = isMissingImpr ? "#64748b" : (isAnomaly ? "#b45309" : "#991b1b");
@@ -2859,8 +2868,8 @@
           if (tr.dropSub) {
             svg += `<text x="${midX}" y="${boxY + 27}" text-anchor="middle" font-size="8.6" font-weight="600" fill="${pctColor}">${tr.dropSub}</text>`;
           }
-          const numY = tr.dropSub ? boxY + 46 : (hasLpvLine ? boxY + 36 : boxY + 40);
-          const pctY = tr.dropSub ? boxY + 62 : (hasLpvLine ? boxY + 53 : boxY + 58);
+          const numY = tr.dropSub ? boxY + 46 : boxY + 40;
+          const pctY = tr.dropSub ? boxY + 62 : boxY + 58;
 
           const lostLabel = isMissingImpr
             ? "0 人"
@@ -2871,15 +2880,6 @@
 
           svg += `<text x="${midX}" y="${numY}" text-anchor="middle" font-size="12" font-weight="800" fill="${isMissingImpr ? '#94a3b8' : '#0f172a'}" style="font-variant-numeric:tabular-nums;">${lostLabel}</text>`;
           svg += `<text x="${midX}" y="${pctY}" text-anchor="middle" font-size="11.2" font-weight="800" fill="${pctColor}" style="font-variant-numeric:tabular-nums;">${pctLabel}</text>`;
-
-          if (hasLpvLine) {
-            const hasLpv = m.lpv > 0 && m.clicks > 0;
-            const bouncePct = hasLpv ? Math.max(0, 100 - m.rates.lpvrate) : 0;
-            const lpvNote = hasLpv
-              ? `Landing Page 流量 ${m.rates.lpvrate.toFixed(1)}% · 跳出 ${bouncePct.toFixed(1)}%`
-              : `Landing Page 流量 —`;
-            svg += `<text x="${midX}" y="${boxY + 70}" text-anchor="middle" font-size="7.4" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${lpvNote}</text>`;
-          }
         }
 
         // Small axis label on far left
