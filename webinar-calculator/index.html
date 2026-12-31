@@ -1827,8 +1827,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">經典漏斗層級圖 (Funnel Drop-off)</div>
-              <div class="card-subtitle">從曝光到成交的完整 7 層壓縮與轉換率一覽</div>
+              <div class="card-title">漏斗層級圖</div>
+              <div class="card-subtitle">從曝光到成交的完整 8 層轉換率一覽</div>
             </div>
           </div>
           <div class="card-body" id="funnel-chart-wrap">
@@ -1839,7 +1839,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">情境對比圖 (What-If Leverage)</div>
+              <div class="card-title">情境對比圖</div>
               <div class="card-subtitle">比較悲觀 (-20%) / 目前設定 / 優化 (+20% 出席 &amp; 成交)</div>
             </div>
           </div>
@@ -1860,7 +1860,7 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">What-If 情境數據對比表</div>
+            <div class="card-title">情境數據對比表</div>
             <div class="card-subtitle">一眼睇清只要優化出席率同成交率，淨利潤可以放大幾多倍</div>
           </div>
         </div>
@@ -1887,7 +1887,7 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">AI 智能瓶頸診斷 &amp; 優化建議</div>
+            <div class="card-title">智能瓶頸診斷與優化建議</div>
             <div class="card-subtitle">對比香港實戰 Webinar 漏斗基準線（Benchmarks），自動標記最值得優先改善的環節</div>
           </div>
         </div>
@@ -2891,15 +2891,15 @@
 
       function renderFunnelChart(m) {
         const isActual = state.calcMode === "actual";
-        const clickToLeadRate = m.clicks > 0 ? (m.leads / m.clicks) * 100 : 0;
         const stages = [
-          { label: "曝光 Impressions", count: m.impressions, conv: "—", widthPct: 100, color: "#312e81" },
-          { label: "點擊 Clicks", count: m.clicks, conv: m.impressions > 0 ? fmtPct(m.rates.ctr, 1) : "—", widthPct: 86, color: "#3730a3", subRight: (m.clicks > 0 && m.lpv > 0) ? `LPV ${Math.round(m.rates.lpvrate)}%` : "" },
-          { label: "登記 Leads", count: m.leads, conv: fmtPct(clickToLeadRate, 1), widthPct: 72, color: "#4f46e5" },
-          { label: "出席 Attendees", count: m.attendees, conv: fmtPct(m.rates.showup, 1), widthPct: 58, color: "#6366f1" },
-          { label: "留到尾 Engaged", count: m.engaged, conv: fmtPct(m.rates.stay, 1), widthPct: 45, color: "#2563eb" },
-          { label: "預約 / 點擊 Offer", count: m.bookings, conv: fmtPct(m.rates.booking, 1), widthPct: 33, color: "#0284c7" },
-          { label: "成交 Sales", count: m.sales, conv: fmtPct(m.rates.close, 1), widthPct: 22, color: "#059669" }
+          { label: "曝光", count: m.impressions, conv: "—", widthPct: 100, color: "#312e81" },
+          { label: "廣告點擊", count: m.clicks, conv: m.impressions > 0 ? fmtPct(m.rates.ctr, 1) : "—", widthPct: 88, color: "#3730a3" },
+          { label: "LP 流量", count: m.lpv, conv: m.clicks > 0 ? fmtPct(m.rates.lpvrate, 1) : "—", widthPct: 76, color: "#4338ca" },
+          { label: "登記名單", count: m.leads, conv: m.lpv > 0 ? fmtPct(m.rates.optin, 1) : "—", widthPct: 65, color: "#4f46e5" },
+          { label: "出席分享會", count: m.attendees, conv: fmtPct(m.rates.showup, 1), widthPct: 54, color: "#6366f1" },
+          { label: "留尾睇 Offer", count: m.engaged, conv: fmtPct(m.rates.stay, 1), widthPct: 43, color: "#2563eb" },
+          { label: "預約 / 點擊", count: m.bookings, conv: fmtPct(m.rates.booking, 1), widthPct: 32, color: "#0284c7" },
+          { label: "成功成交", count: m.sales, conv: fmtPct(m.rates.close, 1), widthPct: 22, color: "#059669" }
         ];
 
         const W = 540;
