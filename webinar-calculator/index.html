@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webinar KPI &amp; ROI 計算機｜GetClient Marketing Tools</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, #172554 55%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 20px 24px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .currency-toggle button {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .currency-toggle button.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #4f46e5;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Preset strip */
+    .preset-strip {
+      max-width: 1440px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+
+    .preset-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .preset-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .save-badge {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1440px;
+      margin: 18px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 400px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    /* Left Panel Inputs */
+    .input-panel {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+
+    .calc-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .calc-mode-btn {
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 8px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      color: var(--text-secondary);
+    }
+
+    .calc-mode-btn strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .calc-mode-btn span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-mode-btn.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .calc-mode-btn.active span {
+      color: var(--text-secondary);
+    }
+
+    .mode-note {
+      font-size: 11.5px;
+      color: var(--indigo-dark);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .section-divider {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 16px 0 11px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-divider:first-child {
+      margin-top: 0;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border-radius: 7px;
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-switch button.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field label .opt-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+    }
+
+    .num-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-wrap:focus-within {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+      background: #fff;
+    }
+
+    .num-affix {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 7px;
+      background: #f1f5f9;
+      align-self: stretch;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+
+    .num-wrap input[type="number"] {
+      width: 96px;
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .num-wrap.compact input[type="number"] {
+      width: 82px;
+      padding: 5px 8px;
+    }
+
+    /* Inline computed badges for Actuals mode */
+    .inline-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .metric-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .metric-chip.chip-cpl {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo-dark);
+      font-weight: 700;
+    }
+
+    .metric-chip.chip-cpl strong {
+      color: var(--indigo-dark);
+      font-weight: 800;
+    }
+
+    .metric-chip.chip-cost {
+      background: var(--blue-soft);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .metric-chip.chip-cost strong {
+      color: #1e40af;
+    }
+
+    .metric-chip.chip-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .metric-chip.chip-good {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--indigo);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--indigo);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+
+    .implied-pill {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+    }
+
+    .kpi-card.accent-indigo::before { background: var(--indigo); }
+    .kpi-card.accent-green::before { background: var(--green); }
+    .kpi-card.accent-red::before { background: var(--red); }
+    .kpi-card.accent-amber::before { background: var(--amber); }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-value.positive { color: var(--green); }
+    .kpi-value.negative { color: var(--red); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-sub .cpl-highlight {
+      color: var(--indigo-dark);
+      background: var(--indigo-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid var(--indigo-border); }
+
+    /* Break-even strip */
+    .breakeven-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .be-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .be-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .be-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .be-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Hero GA-Style Funnel Card */
+    .ga-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-tri {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 8px solid var(--red);
+      display: inline-block;
+    }
+
+    .ga-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ga-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .ga-scroll svg {
+      min-width: 780px;
+    }
+
+    .ga-footnote {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Two-column charts row */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: right;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row {
+      background: #eef2ff;
+      font-weight: 700;
+    }
+
+    .scenario-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Diagnostics */
+    .diag-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .diag-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .diag-item.status-red {
+      background: #fffafa;
+      border-color: var(--red-border);
+    }
+
+    .diag-item.status-amber {
+      background: #fffdf5;
+      border-color: var(--amber-border);
+    }
+
+    .diag-item.status-green {
+      background: #f6fef9;
+      border-color: var(--green-border);
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .diag-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .diag-metrics {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .diag-tip {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .lever-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #eef2ff 0%, #f0f9ff 100%);
+      border: 1px solid var(--indigo-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .lever-banner strong {
+      color: var(--indigo-dark);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1440px;
+      margin: 0 auto 36px;
+      padding: 0 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1240px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .input-panel {
+        position: static;
+        max-height: none;
+      }
+      .breakeven-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .diag-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 16px; }
+      .preset-strip, .container, .footer { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-value { font-size: 20px; }
+      .save-badge { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 14l4-4 4 3 5-6" />
+          </svg>
+        </div>
+        <div>
+          <h1>Webinar KPI &amp; ROI 計算機</h1>
+          <p>實戰復盤（人數 → Rate &amp; CPL）・GA 行為轉化流失漏斗・情境壓力測試・AI 瓶頸診斷</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="currency-toggle" role="group" aria-label="貨幣切換">
+          <button type="button" id="btn-hkd" class="active">HKD</button>
+          <button type="button" id="btn-usd">USD</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-reset" title="重設為預設範本">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          重設
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-copy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          複製戰報摘要
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="preset-strip">
+    <div class="preset-bar">
+      <span class="preset-label">一鍵套用範本</span>
+      <button type="button" class="preset-btn active" data-preset="ai-invest">AI 指標投資課程 Webinar</button>
+      <button type="button" class="preset-btn" data-preset="ecom-ht">電商 High-Ticket 分享會</button>
+      <button type="button" class="preset-btn" data-preset="coaching">高單價顧問 / Coaching</button>
+      <button type="button" class="preset-btn" data-preset="low-ticket">低門檻入門課程</button>
+      <span class="save-badge">
+        <span class="save-dot"></span>
+        已自動儲存至本機（匯率 1 USD = 7.8 HKD）
+      </span>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Left Input Panel -->
+    <aside class="card input-panel">
+      <div class="card-header">
+        <div>
+          <div class="card-title">數據輸入面板</div>
+          <div class="card-subtitle">支援「實戰復盤」及「預估規劃」無縫雙向切換</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <!-- Main Mode Toggle -->
+        <div class="calc-mode-toggle" role="tablist" aria-label="計算機模式切換">
+          <button type="button" class="calc-mode-btn active" id="btn-mode-actual" role="tab" aria-selected="true">
+            <strong>實戰復盤模式</strong>
+            <span>輸入實際人數 → 自動計 Rate &amp; CPL</span>
+          </button>
+          <button type="button" class="calc-mode-btn" id="btn-mode-forecast" role="tab" aria-selected="false">
+            <strong>預估規劃模式</strong>
+            <span>輸入預期 Rate % → 推算人數</span>
+          </button>
+        </div>
+
+        <div class="mode-note" id="mode-note-text">
+          直接填寫 Meta Ads、Zoom、CRM 實際數據，系統即時自動計算每層轉換率、流失率與單位成本（包括 <strong>CPL</strong>）。
+        </div>
+
+        <!-- ==================== MODE A: ACTUALS ==================== -->
+        <div id="panel-actual">
+          <div class="section-divider"><span>1. 廣告與名單數據 (Ads &amp; Funnel)</span></div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-spend">廣告花費 (Ad Spend)</label>
+              <div class="num-wrap">
+                <span class="num-affix currency-prefix">HK$</span>
+                <input type="number" id="act-spend" min="0" step="100" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-impressions">曝光數 (Impressions)<span class="opt-tag">選填</span></label>
+              <div class="num-wrap">
+                <input type="number" id="act-impressions" min="0" step="1000" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-impressions"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-clicks">點擊數 (Clicks)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-clicks" min="0" step="10" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-clicks"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-leads">登記人數 (Leads)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-leads" min="0" step="1" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-leads"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-attendees">出席人數 (Attendees)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-attendees" min="0" step="1" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-attendees"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-engaged">留到尾睇 Offer 人數 (Engaged)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-engaged" min="0" step="1" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-engaged"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-bookings">預約／點擊購買人數 (Bookings)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-bookings" min="0" step="1" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-bookings"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="act-sales">成交單數 (Sales)</label>
+              <div class="num-wrap">
+                <input type="number" id="act-sales" min="0" step="1" />
+              </div>
+            </div>
+            <div class="inline-metrics" id="chip-sales"></div>
+          </div>
+        </div>
+
+        <!-- ==================== MODE B: FORECAST ==================== -->
+        <div id="panel-forecast" style="display:none;">
+          <div class="section-divider">
+            <span>1. 廣告與流量 (Paid Traffic)</span>
+            <div class="mode-switch" role="group" aria-label="流量輸入模式">
+              <button type="button" id="mode-cpc" class="active">CPC</button>
+              <button type="button" id="mode-cpm">CPM</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-spend">廣告預算 Ad Spend</label>
+              <div class="num-wrap compact">
+                <span class="num-affix currency-prefix">HK$</span>
+                <input type="number" id="in-spend" min="0" step="100" />
+              </div>
+            </div>
+            <input type="range" id="rg-spend" />
+          </div>
+
+          <div class="field" id="group-cpc">
+            <div class="field-top">
+              <label for="in-cpc">每次點擊成本 CPC</label>
+              <div class="num-wrap compact">
+                <span class="num-affix currency-prefix">HK$</span>
+                <input type="number" id="in-cpc" min="0.1" step="0.5" />
+              </div>
+            </div>
+            <input type="range" id="rg-cpc" />
+          </div>
+
+          <div class="field" id="group-cpm" style="display:none;">
+            <div class="field-top">
+              <label for="in-cpm">每千次曝光成本 CPM</label>
+              <div class="num-wrap compact">
+                <span class="num-affix currency-prefix">HK$</span>
+                <input type="number" id="in-cpm" min="1" step="5" />
+              </div>
+            </div>
+            <input type="range" id="rg-cpm" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-ctr">點擊率 CTR</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-ctr" min="0.1" max="15" step="0.1" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-ctr" min="0.1" max="8" step="0.1" />
+          </div>
+
+          <div class="implied-pill tabular">
+            <span id="implied-impr">曝光：—</span>
+            <span id="implied-clicks">點擊：—</span>
+            <span id="implied-other">CPM：—</span>
+          </div>
+
+          <div class="section-divider"><span>2. 預期漏斗轉換率 (Funnel Rates)</span></div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-optin">登記率 Opt-in Rate</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-optin" min="1" max="90" step="0.5" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-optin" min="1" max="70" step="0.5" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-showup">出席率 Show-up Rate</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-showup" min="1" max="95" step="0.5" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-showup" min="5" max="80" step="0.5" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-stay">留到尾睇 Offer 率 Engaged</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-stay" min="1" max="100" step="1" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-stay" min="10" max="100" step="1" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-booking">預約 / 點擊購買率 Offer CTR</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-booking" min="1" max="100" step="0.5" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-booking" min="2" max="60" step="0.5" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="in-close">成交率 Close Rate</label>
+              <div class="num-wrap compact">
+                <input type="number" id="in-close" min="0.5" max="80" step="0.5" />
+                <span class="num-affix">%</span>
+              </div>
+            </div>
+            <input type="range" id="rg-close" min="0.5" max="50" step="0.5" />
+          </div>
+        </div>
+
+        <!-- ==================== SHARED UNIT ECONOMICS ==================== -->
+        <div class="section-divider"><span>定價與成本結構 (Unit Economics)</span></div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-aov">課程／產品售價 (AOV)</label>
+            <div class="num-wrap compact">
+              <span class="num-affix currency-prefix">HK$</span>
+              <input type="number" id="in-aov" min="10" step="100" />
+            </div>
+          </div>
+          <input type="range" id="rg-aov" />
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-collect">實收率（扣退款／分期未收）</label>
+            <div class="num-wrap compact">
+              <input type="number" id="in-collect" min="50" max="100" step="1" />
+              <span class="num-affix">%</span>
+            </div>
+          </div>
+          <input type="range" id="rg-collect" min="50" max="100" step="1" />
+          <div class="inline-metrics" id="chip-collect"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-fixed">其他固定／講師雜費</label>
+            <div class="num-wrap compact">
+              <span class="num-affix currency-prefix">HK$</span>
+              <input type="number" id="in-fixed" min="0" step="100" />
+            </div>
+          </div>
+          <input type="range" id="rg-fixed" />
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-varpct">變動分潤（講師／手續費／佣金）</label>
+            <div class="num-wrap compact">
+              <input type="number" id="in-varpct" min="0" max="60" step="1" />
+              <span class="num-affix">%</span>
+            </div>
+          </div>
+          <input type="range" id="rg-varpct" min="0" max="50" step="1" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Dashboard Workspace -->
+    <div class="workspace">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="核心 KPI 指標">
+        <div class="kpi-card accent-indigo">
+          <span class="kpi-label">登記人數 Leads</span>
+          <span class="kpi-value tabular" id="kpi-leads">—</span>
+          <span class="kpi-sub"><span>CPL</span><strong class="tabular cpl-highlight" id="kpi-cpl">—</strong></span>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <span class="kpi-label">出席人數 Attendees</span>
+          <span class="kpi-value tabular" id="kpi-attendees">—</span>
+          <span class="kpi-sub"><span>每出席成本</span><strong class="tabular" id="kpi-cpa-att">—</strong></span>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <span class="kpi-label">成交單數 Sales</span>
+          <span class="kpi-value tabular" id="kpi-sales">—</span>
+          <span class="kpi-sub"><span>廣告 CPA</span><strong class="tabular" id="kpi-cpa-sale">—</strong></span>
+        </div>
+        <div class="kpi-card" id="card-profit">
+          <span class="kpi-label">淨利潤 Net Profit</span>
+          <span class="kpi-value tabular" id="kpi-profit">—</span>
+          <span class="kpi-sub"><span>實收總額</span><strong class="tabular" id="kpi-revenue">—</strong></span>
+        </div>
+        <div class="kpi-card" id="card-roas">
+          <span class="kpi-label">ROAS (實收 / 廣告費)</span>
+          <span class="kpi-value tabular" id="kpi-roas">—</span>
+          <span class="kpi-sub"><span>總 ROI</span><strong class="tabular" id="kpi-roi">—</strong></span>
+        </div>
+      </section>
+
+      <!-- HERO: Google Analytics Shopping Behavior Style Funnel Chart -->
+      <section class="card" aria-label="行為轉化與流失漏斗">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              行為轉化與流失漏斗（Shopping Behavior Style）
+              <span class="badge badge-indigo">主力圖表</span>
+            </div>
+            <div class="card-subtitle">參考 GA Shopping Behavior Analysis 結構：一眼同時睇清每層「留存人數、轉化率、流失缺口」與「每階段單位成本」</div>
+          </div>
+          <div class="mode-switch" role="group" aria-label="佔比基準切換">
+            <button type="button" id="ga-base-clicks" class="active">對比點擊數</button>
+            <button type="button" id="ga-base-leads">對比登記數</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ga-toolbar">
+            <div class="legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:linear-gradient(180deg,#3b82f6 0%,#4f46e5 100%);"></span>進入階段人數</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;"></span>留存轉化路徑</span>
+              <span class="legend-item"><span class="legend-tri"></span>流失／放棄人數 (Abandonment)</span>
+            </div>
+            <div class="ga-controls">
+              <span class="badge badge-indigo" id="ga-overall-conv">總轉化：—</span>
+            </div>
+          </div>
+          <div class="ga-scroll" id="ga-funnel-wrap">
+            <!-- Pure inline SVG rendered by JS -->
+          </div>
+          <div class="ga-footnote">
+            <span>提示：柱狀高度採用平衡視覺比例（Square-root visual scale），確保成交單數等細數值仍清晰可見，真實比例請參考上方百分比與下方流失數。</span>
+            <span id="ga-mode-tag">目前資料來源：實戰復盤輸入</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Break-even Bar -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">回本臨界線 (Break-even Analysis)</div>
+            <div class="card-subtitle">假設售價、實收率、分潤及固定成本不變，達到 Net Profit = 0 的安全邊際</div>
+          </div>
+          <span class="badge" id="be-status-badge">—</span>
+        </div>
+        <div class="card-body">
+          <div class="breakeven-grid">
+            <div class="be-item">
+              <div class="be-label">回本 CPL 上限</div>
+              <div class="be-val tabular" id="be-cpl">—</div>
+              <div class="be-note" id="be-cpl-note">目前 CPL 對比</div>
+            </div>
+            <div class="be-item">
+              <div class="be-label">回本成交率下限</div>
+              <div class="be-val tabular" id="be-close">—</div>
+              <div class="be-note" id="be-close-note">以現有預約數計</div>
+            </div>
+            <div class="be-item">
+              <div class="be-label">回本最少出席人數</div>
+              <div class="be-val tabular" id="be-attendees">—</div>
+              <div class="be-note" id="be-att-note">以現有留尾/成交率計</div>
+            </div>
+            <div class="be-item">
+              <div class="be-label">回本最少登記名單</div>
+              <div class="be-val tabular" id="be-leads">—</div>
+              <div class="be-note" id="be-leads-note">回本最少單數：—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary Charts Row -->
+      <section class="split-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">經典漏斗層級圖 (Funnel Drop-off)</div>
+              <div class="card-subtitle">從曝光到成交的完整 7 層壓縮與轉換率一覽</div>
+            </div>
+          </div>
+          <div class="card-body" id="funnel-chart-wrap">
+            <!-- Inline SVG rendered by JS -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">情境對比圖 (What-If Leverage)</div>
+              <div class="card-subtitle">比較悲觀 (-20%) / 目前設定 / 優化 (+20% 出席 &amp; 成交)</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="legend" style="margin-bottom: 10px;">
+              <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>實收營業額</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span>總成本</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span>淨利潤 (負數為紅)</span>
+            </div>
+            <div id="scenario-chart-wrap">
+              <!-- Inline SVG rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scenario Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">What-If 情境數據對比表</div>
+            <div class="card-subtitle">一眼睇清只要優化出席率同成交率，淨利潤可以放大幾多倍</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>情境</th>
+                <th>出席人數</th>
+                <th>成交單數</th>
+                <th>實收營業額</th>
+                <th>總成本</th>
+                <th>淨利潤</th>
+                <th>ROAS</th>
+                <th>ROI %</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Smart Diagnostics -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">AI 智能瓶頸診斷 &amp; 優化建議</div>
+            <div class="card-subtitle">對比香港實戰 Webinar 漏斗基準線（Benchmarks），自動標記最值得優先改善的環節</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="diag-list" id="diag-list"></div>
+          <div class="lever-banner" id="lever-banner"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>單檔離線版・純前端即時運算・無外部套件依賴</span>
+    <span>提示：所有數據與預測僅供投放復盤、規劃及敏感度分析參考，實際表現受素材質素、受眾精準度及產品定價影響。</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toast-text">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "getclient_webinar_calc_v2";
+      const FX_RATE = 7.8; // 1 USD = 7.8 HKD
+
+      // Realistic HK Webinar actuals presets
+      const PRESETS = {
+        "ai-invest": {
+          name: "AI 指標投資課程 Webinar",
+          trafficMode: "cpc",
+          spendHKD: 25000,
+          actual: {
+            impressions: 256400,
+            clicks: 3846,
+            leads: 1077,
+            attendees: 345,
+            engaged: 214,
+            bookings: 58,
+            sales: 11
+          },
+          aovHKD: 6800,
+          collect: 94,
+          fixedHKD: 3000,
+          varpct: 12
+        },
+        "ecom-ht": {
+          name: "電商 High-Ticket 分享會",
+          trafficMode: "cpc",
+          spendHKD: 40000,
+          actual: {
+            impressions: 342000,
+            clicks: 4445,
+            leads: 1067,
+            attendees: 299,
+            engaged: 150,
+            bookings: 33,
+            sales: 5
+          },
+          aovHKD: 12800,
+          collect: 92,
+          fixedHKD: 5000,
+          varpct: 18
+        },
+        "coaching": {
+          name: "高單價顧問 / Coaching",
+          trafficMode: "cpm",
+          spendHKD: 30000,
+          actual: {
+            impressions: 187500,
+            clicks: 2143,
+            leads: 472,
+            attendees: 165,
+            engaged: 99,
+            bookings: 20,
+            sales: 4
+          },
+          aovHKD: 24000,
+          collect: 90,
+          fixedHKD: 4000,
+          varpct: 20
+        },
+        "low-ticket": {
+          name: "低門檻入門課程",
+          trafficMode: "cpc",
+          spendHKD: 15000,
+          actual: {
+            impressions: 185200,
+            clicks: 3333,
+            leads: 1133,
+            attendees: 340,
+            engaged: 177,
+            bookings: 42,
+            sales: 11
+          },
+          aovHKD: 1980,
+          collect: 96,
+          fixedHKD: 1500,
+          varpct: 8
+        }
+      };
+
+      function deriveRatesFromActual(spendHKD, act) {
+        const clicks = Math.max(0, Number(act.clicks) || 0);
+        const impr = Math.max(0, Number(act.impressions) || 0);
+        const leads = Math.max(0, Number(act.leads) || 0);
+        const attendees = Math.max(0, Number(act.attendees) || 0);
+        const engaged = Math.max(0, Number(act.engaged) || 0);
+        const bookings = Math.max(0, Number(act.bookings) || 0);
+        const sales = Math.max(0, Number(act.sales) || 0);
+
+        return {
+          cpcHKD: clicks > 0 ? Number((spendHKD / clicks).toFixed(2)) : 6.5,
+          cpmHKD: impr > 0 ? Number(((spendHKD / impr) * 1000).toFixed(1)) : 95,
+          ctr: impr > 0 ? Number(clamp((clicks / impr) * 100, 0.1, 15).toFixed(2)) : 1.5,
+          optin: clicks > 0 ? Number(clamp((leads / clicks) * 100, 0.5, 95).toFixed(1)) : 25,
+          showup: leads > 0 ? Number(clamp((attendees / leads) * 100, 0.5, 95).toFixed(1)) : 30,
+          stay: attendees > 0 ? Number(clamp((engaged / attendees) * 100, 1, 100).toFixed(1)) : 55,
+          booking: engaged > 0 ? Number(clamp((bookings / engaged) * 100, 0.5, 100).toFixed(1)) : 20,
+          close: bookings > 0 ? Number(clamp((sales / bookings) * 100, 0.5, 95).toFixed(1)) : 15
+        };
+      }
+
+      const defaultPreset = PRESETS["ai-invest"];
+      const defaultRates = deriveRatesFromActual(defaultPreset.spendHKD, defaultPreset.actual);
+
+      let state = {
+        currency: "HKD",
+        calcMode: "actual", // "actual" (DEFAULT) | "forecast"
+        gaBase: "clicks",   // "clicks" | "leads"
+        preset: "ai-invest",
+        mode: defaultPreset.trafficMode, // CPC vs CPM inside forecast mode
+        spendHKD: defaultPreset.spendHKD,
+        // Actual counts
+        actImpressions: defaultPreset.actual.impressions,
+        actClicks: defaultPreset.actual.clicks,
+        actLeads: defaultPreset.actual.leads,
+        actAttendees: defaultPreset.actual.attendees,
+        actEngaged: defaultPreset.actual.engaged,
+        actBookings: defaultPreset.actual.bookings,
+        actSales: defaultPreset.actual.sales,
+        // Forecast rates
+        cpcHKD: defaultRates.cpcHKD,
+        cpmHKD: defaultRates.cpmHKD,
+        ctr: defaultRates.ctr,
+        optin: defaultRates.optin,
+        showup: defaultRates.showup,
+        stay: defaultRates.stay,
+        booking: defaultRates.booking,
+        close: defaultRates.close,
+        // Unit economics (shared)
+        aovHKD: defaultPreset.aovHKD,
+        collect: defaultPreset.collect,
+        fixedHKD: defaultPreset.fixedHKD,
+        varpct: defaultPreset.varpct
+      };
+
+      const FORECAST_MONEY_FIELDS = ["spend", "cpc", "cpm"];
+      const SHARED_MONEY_FIELDS = ["aov", "fixed"];
+      const FORECAST_RATE_FIELDS = ["ctr", "optin", "showup", "stay", "booking", "close"];
+      const SHARED_RATE_FIELDS = ["collect", "varpct"];
+      const ACTUAL_COUNT_FIELDS = [
+        { id: "act-impressions", key: "actImpressions" },
+        { id: "act-clicks", key: "actClicks" },
+        { id: "act-leads", key: "actLeads" },
+        { id: "act-attendees", key: "actAttendees" },
+        { id: "act-engaged", key: "actEngaged" },
+        { id: "act-bookings", key: "actBookings" },
+        { id: "act-sales", key: "actSales" }
+      ];
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state = Object.assign({}, state, parsed);
+          }
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function fxDiv() {
+        return state.currency === "USD" ? FX_RATE : 1;
+      }
+
+      function symbol() {
+        return state.currency === "USD" ? "US$" : "HK$";
+      }
+
+      function fmtMoney(hkdVal, decimals = 0) {
+        if (!Number.isFinite(hkdVal)) return "—";
+        const val = hkdVal / fxDiv();
+        const sign = val < 0 ? "-" : "";
+        const abs = Math.abs(val);
+        return sign + symbol() + abs.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function fmtShortMoney(hkdVal) {
+        if (!Number.isFinite(hkdVal)) return "—";
+        const val = hkdVal / fxDiv();
+        const sign = val < 0 ? "-" : "";
+        const abs = Math.abs(val);
+        if (abs >= 1000000) return sign + symbol() + (abs / 1000000).toFixed(1) + "M";
+        if (abs >= 10000) return sign + symbol() + (abs / 1000).toFixed(0) + "k";
+        if (abs >= 1000) return sign + symbol() + (abs / 1000).toFixed(1) + "k";
+        return sign + symbol() + Math.round(abs);
+      }
+
+      function fmtNum(n, decimals = 0) {
+        if (!Number.isFinite(n)) return "∞";
+        return n.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function fmtPct(n, decimals = 1) {
+        if (!Number.isFinite(n)) return "—";
+        return n.toFixed(decimals) + "%";
+      }
+
+      function getRangeConfig(field) {
+        const div = fxDiv();
+        if (field === "spend") return { min: 0, max: Math.round(120000 / div), step: Math.max(10, Math.round(500 / div)) };
+        if (field === "cpc") return { min: Number((0.5 / div).toFixed(2)), max: Number((35 / div).toFixed(2)), step: state.currency === "USD" ? 0.1 : 0.5 };
+        if (field === "cpm") return { min: Math.round(20 / div), max: Math.round(350 / div), step: state.currency === "USD" ? 1 : 5 };
+        if (field === "aov") return { min: Math.round(500 / div), max: Math.round(50000 / div), step: state.currency === "USD" ? 50 : 200 };
+        if (field === "fixed") return { min: 0, max: Math.round(30000 / div), step: state.currency === "USD" ? 50 : 250 };
+        return null;
+      }
+
+      // Compute core metrics from a given state snapshot
+      function computeFromRates(s, overrides = {}) {
+        const x = Object.assign({}, s, overrides);
+        const spend = Math.max(0, x.spendHKD);
+        const ctr = Math.max(0.01, x.ctr) / 100;
+        let impressions = 0;
+        let clicks = 0;
+        let cpc = 0;
+        let cpm = 0;
+
+        if (x.mode === "cpc") {
+          cpc = Math.max(0.01, x.cpcHKD);
+          clicks = spend / cpc;
+          impressions = clicks / ctr;
+          cpm = impressions > 0 ? (spend / impressions) * 1000 : 0;
+        } else {
+          cpm = Math.max(0.01, x.cpmHKD);
+          impressions = (spend / cpm) * 1000;
+          clicks = impressions * ctr;
+          cpc = clicks > 0 ? spend / clicks : 0;
+        }
+
+        const optin = clamp(x.optin, 0, 100) / 100;
+        const showup = clamp(x.showup, 0, 100) / 100;
+        const stay = clamp(x.stay, 0, 100) / 100;
+        const booking = clamp(x.booking, 0, 100) / 100;
+        const close = clamp(x.close, 0, 100) / 100;
+
+        const leads = clicks * optin;
+        const attendees = leads * showup;
+        const engaged = attendees * stay;
+        const bookings = engaged * booking;
+        const sales = bookings * close;
+
+        return finalizeMetrics(spend, impressions, clicks, leads, attendees, engaged, bookings, sales, cpc, cpm, {
+          ctr: x.ctr,
+          optin: x.optin,
+          showup: x.showup,
+          stay: x.stay,
+          booking: x.booking,
+          close: x.close
+        }, x);
+      }
+
+      function computeActual() {
+        const spend = Math.max(0, state.spendHKD);
+        const impressions = Math.max(0, state.actImpressions);
+        const clicks = Math.max(0, state.actClicks);
+        const leads = Math.max(0, state.actLeads);
+        const attendees = Math.max(0, state.actAttendees);
+        const engaged = Math.max(0, state.actEngaged);
+        const bookings = Math.max(0, state.actBookings);
+        const sales = Math.max(0, state.actSales);
+
+        const cpc = clicks > 0 ? spend / clicks : 0;
+        const cpm = impressions > 0 ? (spend / impressions) * 1000 : 0;
+        const rates = {
+          ctr: impressions > 0 ? (clicks / impressions) * 100 : 0,
+          optin: clicks > 0 ? (leads / clicks) * 100 : 0,
+          showup: leads > 0 ? (attendees / leads) * 100 : 0,
+          stay: attendees > 0 ? (engaged / attendees) * 100 : 0,
+          booking: engaged > 0 ? (bookings / engaged) * 100 : 0,
+          close: bookings > 0 ? (sales / bookings) * 100 : 0
+        };
+
+        return finalizeMetrics(spend, impressions, clicks, leads, attendees, engaged, bookings, sales, cpc, cpm, rates, state);
+      }
+
+      function finalizeMetrics(spend, impressions, clicks, leads, attendees, engaged, bookings, sales, cpc, cpm, rates, s) {
+        const collect = clamp(s.collect, 0, 100) / 100;
+        const varpct = clamp(s.varpct, 0, 99) / 100;
+
+        const grossRevenue = sales * s.aovHKD;
+        const netRevenue = grossRevenue * collect;
+        const variableCost = netRevenue * varpct;
+        const fixedCost = Math.max(0, s.fixedHKD);
+        const totalCost = spend + fixedCost + variableCost;
+        const netProfit = netRevenue - totalCost;
+
+        const roas = spend > 0 ? netRevenue / spend : 0;
+        const grossRoas = spend > 0 ? grossRevenue / spend : 0;
+        const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+        const cpl = leads > 0 ? spend / leads : 0;
+        const cpaAttendee = attendees > 0 ? spend / attendees : 0;
+        const cpaEngaged = engaged > 0 ? spend / engaged : 0;
+        const cpaBooking = bookings > 0 ? spend / bookings : 0;
+        const cpaSale = sales > 0 ? spend / sales : 0;
+
+        const unitContribution = s.aovHKD * collect * (1 - varpct);
+        const beSales = unitContribution > 0 ? (spend + fixedCost) / unitContribution : Infinity;
+
+        const stayFrac = clamp(rates.stay, 0, 100) / 100;
+        const bookingFrac = clamp(rates.booking, 0, 100) / 100;
+        const closeFrac = clamp(rates.close, 0, 100) / 100;
+        const showupFrac = clamp(rates.showup, 0, 100) / 100;
+
+        const pAttendeeToSale = stayFrac * bookingFrac * closeFrac;
+        const pLeadToSale = showupFrac * pAttendeeToSale;
+        const beCloseRate = bookings > 0 ? (beSales / bookings) * 100 : Infinity;
+        const beAttendees = pAttendeeToSale > 0 ? beSales / pAttendeeToSale : Infinity;
+        const beLeads = pLeadToSale > 0 ? beSales / pLeadToSale : Infinity;
+        const beCPL = leads > 0 ? Math.max(0, (leads * pLeadToSale * unitContribution - fixedCost) / leads) : 0;
+
+        return {
+          impressions, clicks, cpc, cpm,
+          leads, attendees, engaged, bookings, sales,
+          grossRevenue, netRevenue, variableCost, fixedCost, spend, totalCost, netProfit,
+          roas, grossRoas, roi,
+          cpl, cpaAttendee, cpaEngaged, cpaBooking, cpaSale,
+          beSales, beCloseRate, beAttendees, beLeads, beCPL,
+          rates
+        };
+      }
+
+      function computeCurrent() {
+        return state.calcMode === "actual" ? computeActual() : computeFromRates(state);
+      }
+
+      // Compute a rate-based snapshot equivalent to current state (used for What-If & lever sensitivity)
+      function getEffectiveRateState() {
+        if (state.calcMode === "forecast") {
+          return Object.assign({}, state);
+        }
+        const m = computeActual();
+        return Object.assign({}, state, {
+          mode: "cpc",
+          cpcHKD: m.clicks > 0 ? m.spend / m.clicks : 1,
+          cpmHKD: m.impressions > 0 ? (m.spend / m.impressions) * 1000 : 1,
+          ctr: m.rates.ctr > 0 ? m.rates.ctr : 1.0,
+          optin: m.rates.optin,
+          showup: m.rates.showup,
+          stay: m.rates.stay,
+          booking: m.rates.booking,
+          close: m.rates.close
+        });
+      }
+
+      function switchCalcMode(nextMode) {
+        if (state.calcMode === nextMode) return;
+        if (nextMode === "forecast") {
+          // Convert actual counts -> forecast rates seamlessly
+          const derived = deriveRatesFromActual(state.spendHKD, {
+            impressions: state.actImpressions,
+            clicks: state.actClicks,
+            leads: state.actLeads,
+            attendees: state.actAttendees,
+            engaged: state.actEngaged,
+            bookings: state.actBookings,
+            sales: state.actSales
+          });
+          Object.assign(state, derived);
+        } else {
+          // Convert forecast rates -> actual counts seamlessly
+          const m = computeFromRates(state);
+          state.actImpressions = Math.round(m.impressions);
+          state.actClicks = Math.round(m.clicks);
+          state.actLeads = Math.round(m.leads);
+          state.actAttendees = Math.round(m.attendees);
+          state.actEngaged = Math.round(m.engaged);
+          state.actBookings = Math.round(m.bookings);
+          state.actSales = Math.round(m.sales);
+        }
+        state.calcMode = nextMode;
+        saveState();
+        syncInputsFromState();
+        renderAll();
+      }
+
+      function syncInputsFromState() {
+        const isActual = state.calcMode === "actual";
+
+        document.querySelectorAll(".currency-prefix").forEach((el) => {
+          el.textContent = symbol();
+        });
+        document.getElementById("btn-hkd").classList.toggle("active", state.currency === "HKD");
+        document.getElementById("btn-usd").classList.toggle("active", state.currency === "USD");
+
+        // Main mode toggle
+        document.getElementById("btn-mode-actual").classList.toggle("active", isActual);
+        document.getElementById("btn-mode-actual").setAttribute("aria-selected", String(isActual));
+        document.getElementById("btn-mode-forecast").classList.toggle("active", !isActual);
+        document.getElementById("btn-mode-forecast").setAttribute("aria-selected", String(!isActual));
+
+        document.getElementById("panel-actual").style.display = isActual ? "block" : "none";
+        document.getElementById("panel-forecast").style.display = isActual ? "none" : "block";
+
+        document.getElementById("mode-note-text").innerHTML = isActual
+          ? '直接填寫 Meta Ads、Zoom、CRM 實際數據，系統即時自動計算每層轉換率、流失率與單位成本（包括 <strong>CPL</strong>）。'
+          : '拖動預期轉換率滑桿，反推未來預算能帶來的名單數、出席數、成交單數與淨利潤。';
+
+        document.getElementById("ga-mode-tag").textContent = isActual
+          ? "目前資料來源：實戰復盤輸入（實際人數）"
+          : "目前資料來源：預估規劃推算（預期 Rate %）";
+
+        // GA base toggle
+        document.getElementById("ga-base-clicks").classList.toggle("active", state.gaBase === "clicks");
+        document.getElementById("ga-base-leads").classList.toggle("active", state.gaBase === "leads");
+
+        // Forecast traffic CPC/CPM toggle
+        document.getElementById("mode-cpc").classList.toggle("active", state.mode === "cpc");
+        document.getElementById("mode-cpm").classList.toggle("active", state.mode === "cpm");
+        document.getElementById("group-cpc").style.display = state.mode === "cpc" ? "block" : "none";
+        document.getElementById("group-cpm").style.display = state.mode === "cpm" ? "block" : "none";
+
+        // Presets
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.preset === state.preset);
+        });
+
+        // Actual mode inputs
+        const actSpendEl = document.getElementById("act-spend");
+        actSpendEl.value = Math.round(state.spendHKD / fxDiv());
+        ACTUAL_COUNT_FIELDS.forEach((f) => {
+          document.getElementById(f.id).value = Math.round(state[f.key]);
+        });
+
+        // Forecast money fields
+        FORECAST_MONEY_FIELDS.forEach((f) => {
+          const cfg = getRangeConfig(f);
+          const input = document.getElementById("in-" + f);
+          const range = document.getElementById("rg-" + f);
+          const displayVal = Number((state[f + "HKD"] / fxDiv()).toFixed(f === "cpc" ? 2 : 0));
+          input.value = displayVal;
+          range.min = cfg.min;
+          range.max = cfg.max;
+          range.step = cfg.step;
+          range.value = clamp(displayVal, cfg.min, cfg.max);
+        });
+
+        // Shared money fields
+        SHARED_MONEY_FIELDS.forEach((f) => {
+          const cfg = getRangeConfig(f);
+          const input = document.getElementById("in-" + f);
+          const range = document.getElementById("rg-" + f);
+          const displayVal = Math.round(state[f + "HKD"] / fxDiv());
+          input.value = displayVal;
+          range.min = cfg.min;
+          range.max = cfg.max;
+          range.step = cfg.step;
+          range.value = clamp(displayVal, cfg.min, cfg.max);
+        });
+
+        // Rate fields
+        FORECAST_RATE_FIELDS.concat(SHARED_RATE_FIELDS).forEach((f) => {
+          const input = document.getElementById("in-" + f);
+          const range = document.getElementById("rg-" + f);
+          input.value = Number(state[f]);
+          range.value = clamp(Number(state[f]), Number(range.min), Number(range.max));
+        });
+      }
+
+      function renderInlineChips(m) {
+        const cpcDec = state.currency === "USD" ? 2 : 1;
+        const cplDec = state.currency === "USD" ? 2 : 1;
+
+        // Collect refund chip (always visible in shared section)
+        const refundPct = Math.max(0, 100 - state.collect);
+        document.getElementById("chip-collect").innerHTML = `
+          <span class="metric-chip">預估退款／未收 <strong>${refundPct.toFixed(0)}%</strong></span>
+          <span class="metric-chip">實收單價 <strong>${fmtMoney(state.aovHKD * (state.collect / 100), 0)}</strong></span>
+        `;
+
+        if (state.calcMode !== "actual") return;
+
+        // Impressions
+        document.getElementById("chip-impressions").innerHTML = m.impressions > 0
+          ? `<span class="metric-chip">CPM <strong>${fmtMoney(m.cpm, state.currency === "USD" ? 1 : 0)}</strong></span>`
+          : `<span class="metric-chip">未填曝光，略過 CPM / CTR</span>`;
+
+        // Clicks
+        const clicksWarn = m.impressions > 0 && m.clicks > m.impressions
+          ? `<span class="metric-chip chip-warn">點擊高於曝光</span>` : "";
+        document.getElementById("chip-clicks").innerHTML = `
+          <span class="metric-chip chip-cost">CPC <strong>${m.clicks > 0 ? fmtMoney(m.cpc, cpcDec) : "—"}</strong></span>
+          ${m.impressions > 0 ? `<span class="metric-chip">CTR <strong>${fmtPct(m.rates.ctr, 2)}</strong></span>` : ""}
+          ${clicksWarn}
+        `;
+
+        // Leads (highlight CPL!)
+        const leadsWarn = m.clicks > 0 && m.leads > m.clicks
+          ? `<span class="metric-chip chip-warn">高於點擊數</span>` : "";
+        document.getElementById("chip-leads").innerHTML = `
+          <span class="metric-chip chip-cpl">CPL <strong>${m.leads > 0 ? fmtMoney(m.cpl, cplDec) : "—"}</strong></span>
+          <span class="metric-chip">登記率 Opt-in <strong>${m.clicks > 0 ? fmtPct(m.rates.optin, 1) : "—"}</strong></span>
+          ${leadsWarn}
+        `;
+
+        // Attendees
+        const attWarn = m.leads > 0 && m.attendees > m.leads
+          ? `<span class="metric-chip chip-warn">高於名單數</span>` : "";
+        document.getElementById("chip-attendees").innerHTML = `
+          <span class="metric-chip chip-cost">每出席成本 <strong>${m.attendees > 0 ? fmtMoney(m.cpaAttendee, 0) : "—"}</strong></span>
+          <span class="metric-chip">出席率 Show-up <strong>${m.leads > 0 ? fmtPct(m.rates.showup, 1) : "—"}</strong></span>
+          ${attWarn}
+        `;
+
+        // Engaged
+        const engWarn = m.attendees > 0 && m.engaged > m.attendees
+          ? `<span class="metric-chip chip-warn">高於出席數</span>` : "";
+        document.getElementById("chip-engaged").innerHTML = `
+          <span class="metric-chip">留尾率 Stay <strong>${m.attendees > 0 ? fmtPct(m.rates.stay, 1) : "—"}</strong></span>
+          <span class="metric-chip">每留尾成本 <strong>${m.engaged > 0 ? fmtMoney(m.cpaEngaged, 0) : "—"}</strong></span>
+          ${engWarn}
+        `;
+
+        // Bookings
+        const bkWarn = m.engaged > 0 && m.bookings > m.engaged
+          ? `<span class="metric-chip chip-warn">高於留尾數</span>` : "";
+        document.getElementById("chip-bookings").innerHTML = `
+          <span class="metric-chip">預約／點擊率 <strong>${m.engaged > 0 ? fmtPct(m.rates.booking, 1) : "—"}</strong></span>
+          <span class="metric-chip chip-cost">每預約成本 <strong>${m.bookings > 0 ? fmtMoney(m.cpaBooking, 0) : "—"}</strong></span>
+          ${bkWarn}
+        `;
+
+        // Sales
+        const saleWarn = m.bookings > 0 && m.sales > m.bookings
+          ? `<span class="metric-chip chip-warn">高於預約數</span>` : "";
+        document.getElementById("chip-sales").innerHTML = `
+          <span class="metric-chip chip-cost">CPA <strong>${m.sales > 0 ? fmtMoney(m.cpaSale, 0) : "—"}</strong></span>
+          <span class="metric-chip ${m.rates.close >= 15 ? 'chip-good' : ''}">成交率 Close <strong>${m.bookings > 0 ? fmtPct(m.rates.close, 1) : "—"}</strong></span>
+          ${saleWarn}
+        `;
+      }
+
+      function renderKPIs(m) {
+        const cplDec = state.currency === "USD" ? 2 : 1;
+        const isActual = state.calcMode === "actual";
+
+        document.getElementById("kpi-leads").textContent = fmtNum(Math.round(m.leads));
+        document.getElementById("kpi-cpl").textContent = m.leads > 0 ? fmtMoney(m.cpl, cplDec) : "—";
+
+        document.getElementById("kpi-attendees").textContent = fmtNum(Math.round(m.attendees));
+        document.getElementById("kpi-cpa-att").textContent = m.attendees > 0 ? fmtMoney(m.cpaAttendee, 0) : "—";
+
+        document.getElementById("kpi-sales").textContent = isActual ? fmtNum(Math.round(m.sales)) : fmtNum(m.sales, 1);
+        document.getElementById("kpi-cpa-sale").textContent = m.sales > 0 ? fmtMoney(m.cpaSale, 0) : "—";
+
+        const profitEl = document.getElementById("kpi-profit");
+        profitEl.textContent = fmtMoney(m.netProfit, 0);
+        profitEl.classList.toggle("positive", m.netProfit >= 0);
+        profitEl.classList.toggle("negative", m.netProfit < 0);
+        document.getElementById("card-profit").className = "kpi-card " + (m.netProfit >= 0 ? "accent-green" : "accent-red");
+        document.getElementById("kpi-revenue").textContent = fmtMoney(m.netRevenue, 0);
+
+        const roasEl = document.getElementById("kpi-roas");
+        roasEl.textContent = m.roas.toFixed(2) + "x";
+        roasEl.classList.toggle("positive", m.roas >= 2);
+        roasEl.classList.toggle("negative", m.roas < 1);
+        document.getElementById("card-roas").className = "kpi-card " + (m.roas >= 2 ? "accent-green" : m.roas >= 1 ? "accent-amber" : "accent-red");
+        document.getElementById("kpi-roi").textContent = (m.roi >= 0 ? "+" : "") + m.roi.toFixed(1) + "%";
+
+        // Implied traffic pill (forecast mode)
+        if (!isActual) {
+          document.getElementById("implied-impr").textContent = "曝光：" + fmtNum(Math.round(m.impressions));
+          document.getElementById("implied-clicks").textContent = "點擊：" + fmtNum(Math.round(m.clicks));
+          if (state.mode === "cpc") {
+            document.getElementById("implied-other").textContent = "推算 CPM：" + fmtMoney(m.cpm, state.currency === "USD" ? 1 : 0);
+          } else {
+            document.getElementById("implied-other").textContent = "推算 CPC：" + fmtMoney(m.cpc, state.currency === "USD" ? 2 : 1);
+          }
+        }
+
+        // Break-even
+        document.getElementById("be-cpl").textContent = fmtMoney(m.beCPL, state.currency === "USD" ? 2 : 1);
+        const cplDiff = m.beCPL - m.cpl;
+        document.getElementById("be-cpl-note").textContent = m.leads <= 0
+          ? "需先有名單數據"
+          : (cplDiff >= 0
+            ? "尚有 " + fmtMoney(cplDiff, state.currency === "USD" ? 2 : 0) + " 緩衝空間"
+            : "超標 " + fmtMoney(Math.abs(cplDiff), state.currency === "USD" ? 2 : 0));
+
+        document.getElementById("be-close").textContent = fmtPct(m.beCloseRate, 1);
+        document.getElementById("be-close-note").textContent = "目前 " + fmtPct(m.rates.close, 1);
+
+        document.getElementById("be-attendees").textContent = Number.isFinite(m.beAttendees) ? fmtNum(Math.ceil(m.beAttendees)) : "—";
+        document.getElementById("be-att-note").textContent = "目前 " + fmtNum(Math.round(m.attendees)) + " 人";
+
+        document.getElementById("be-leads").textContent = Number.isFinite(m.beLeads) ? fmtNum(Math.ceil(m.beLeads)) : "—";
+        document.getElementById("be-leads-note").textContent = "回本最少單數：" + (Number.isFinite(m.beSales) ? fmtNum(m.beSales, 1) + " 單" : "—");
+
+        const badge = document.getElementById("be-status-badge");
+        if (m.netProfit > 0 && m.roas >= 2) {
+          badge.className = "badge badge-green";
+          badge.textContent = "高安全邊際・可放大預算";
+        } else if (m.netProfit >= 0) {
+          badge.className = "badge badge-amber";
+          badge.textContent = "微利 / 回本邊緣";
+        } else {
+          badge.className = "badge badge-red";
+          badge.textContent = "未達回本線・需優化漏斗";
+        }
+      }
+
+      // Google Analytics "Shopping Behavior Analysis"-style pure inline SVG funnel
+      function renderGAFunnelChart(m) {
+        const isActual = state.calcMode === "actual";
+        const baseClicks = state.gaBase === "clicks";
+        const denom = baseClicks ? m.clicks : m.leads;
+        const denomLabel = baseClicks ? "佔點擊" : "佔名單";
+
+        // Overall conversion badge
+        const overallPct = denom > 0 ? (m.sales / denom) * 100 : 0;
+        document.getElementById("ga-overall-conv").textContent =
+          (baseClicks ? "點擊 → 成交：" : "登記 → 成交：") + overallPct.toFixed(2) + "%";
+
+        const stages = [
+          {
+            title: "廣告點擊",
+            sub: "Clicks",
+            count: m.clicks,
+            displayCount: fmtNum(Math.round(m.clicks)),
+            costLabel: "CPC",
+            costVal: m.clicks > 0 ? fmtMoney(m.cpc, state.currency === "USD" ? 2 : 1) : "—",
+            highlightCost: false
+          },
+          {
+            title: "登記名單",
+            sub: "Leads",
+            count: m.leads,
+            displayCount: fmtNum(Math.round(m.leads)),
+            costLabel: "CPL",
+            costVal: m.leads > 0 ? fmtMoney(m.cpl, state.currency === "USD" ? 2 : 1) : "—",
+            highlightCost: true
+          },
+          {
+            title: "出席分享會",
+            sub: "Attendees",
+            count: m.attendees,
+            displayCount: fmtNum(Math.round(m.attendees)),
+            costLabel: "每出席",
+            costVal: m.attendees > 0 ? fmtMoney(m.cpaAttendee, 0) : "—",
+            highlightCost: false
+          },
+          {
+            title: "留尾睇 Offer",
+            sub: "Engaged",
+            count: m.engaged,
+            displayCount: fmtNum(Math.round(m.engaged)),
+            costLabel: "每留尾",
+            costVal: m.engaged > 0 ? fmtMoney(m.cpaEngaged, 0) : "—",
+            highlightCost: false
+          },
+          {
+            title: "預約 / 點擊",
+            sub: "Bookings",
+            count: m.bookings,
+            displayCount: fmtNum(Math.round(m.bookings)),
+            costLabel: "每預約",
+            costVal: m.bookings > 0 ? fmtMoney(m.cpaBooking, 0) : "—",
+            highlightCost: false
+          },
+          {
+            title: "成功成交",
+            sub: "Sales",
+            count: m.sales,
+            displayCount: isActual ? fmtNum(Math.round(m.sales)) : fmtNum(m.sales, 1),
+            costLabel: "CPA",
+            costVal: m.sales > 0 ? fmtMoney(m.cpaSale, 0) : "—",
+            highlightCost: false,
+            isFinal: true
+          }
+        ];
+
+        const transitions = [
+          { convLabel: "登記率", dropLabel: "未登記", rate: m.rates.optin },
+          { convLabel: "出席率", dropLabel: "未出席", dropSub: "No-show", rate: m.rates.showup },
+          { convLabel: "留尾率", dropLabel: "中途離場", rate: m.rates.stay },
+          { convLabel: "預約率", dropLabel: "未點 Offer", rate: m.rates.booking },
+          { convLabel: "成交率", dropLabel: "未成交", rate: m.rates.close }
+        ];
+
+        // SVG geometry
+        const W = 940;
+        const H = 408;
+        const padX = 24;
+        const colW = 104;
+        const gapW = (W - padX * 2 - colW * 6) / 5; // ~53.6
+        const chartTop = 128;
+        const chartBottom = 294;
+        const chartH = chartBottom - chartTop;
+
+        const maxCount = Math.max(1, ...stages.map((s) => s.count));
+
+        // Square-root scale gives crisp readable heights for both Clicks (3846) and Sales (11)
+        const barHeight = (val) => {
+          if (val <= 0) return 4;
+          const ratio = Math.sqrt(val / maxCount);
+          return Math.max(14, Math.round(ratio * (chartH - 12)));
+        };
+
+        const colX = (i) => padX + i * (colW + gapW);
+        const colTopY = (i) => chartBottom - barHeight(stages[i].count);
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" role="img" aria-label="GA Shopping Behavior 風格行為轉化與流失漏斗">`;
+
+        svg += `
+          <defs>
+            <linearGradient id="gaBarGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#4f46e5" />
+            </linearGradient>
+            <linearGradient id="gaBarFinalGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+            <linearGradient id="gaFlowGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+        `;
+
+        // Plot area background & horizontal gridlines
+        svg += `<rect x="${padX - 8}" y="${chartTop - 4}" width="${W - (padX - 8) * 2}" height="${chartH + 8}" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />`;
+        for (let g = 1; g <= 4; g++) {
+          const gy = chartTop + (chartH / 4) * g;
+          svg += `<line x1="${padX - 4}" y1="${gy}" x2="${W - padX + 4}" y2="${gy}" stroke="${g === 4 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${g === 4 ? 1.2 : 1}" ${g < 4 ? 'stroke-dasharray="3,3"' : ''} />`;
+        }
+
+        // Draw slanted retention polygons between adjacent bars first (behind bars)
+        for (let i = 0; i < 5; i++) {
+          const x1 = colX(i) + colW;
+          const x2 = colX(i + 1);
+          const y1Top = colTopY(i);
+          const y2Top = colTopY(i + 1);
+
+          // Connecting flow polygon (top to bottom)
+          const pts = `${x1},${y1Top} ${x2},${y2Top} ${x2},${chartBottom} ${x1},${chartBottom}`;
+          svg += `<polygon points="${pts}" fill="url(#gaFlowGrad)" />`;
+
+          // Crisp upper progression edge line
+          svg += `<line x1="${x1}" y1="${y1Top}" x2="${x2}" y2="${y2Top}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />`;
+
+          // Step-to-step conversion pill above transition midpoint
+          const midX = (x1 + x2) / 2;
+          const pillW = 50;
+          const pillH = 29;
+          const pillY = Math.max(chartTop + 2, Math.min(chartBottom - 40, (y1Top + y2Top) / 2 - pillH - 4));
+          const tr = transitions[i];
+          const rateText = stages[i].count > 0 ? tr.rate.toFixed(1) + "%" : "—";
+
+          // Small chevron arrow on top edge
+          svg += `
+            <g>
+              <rect x="${midX - pillW / 2}" y="${pillY}" width="${pillW}" height="${pillH}" rx="6" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2" />
+              <text x="${midX}" y="${pillY + 11}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#64748b">${tr.convLabel}</text>
+              <text x="${midX}" y="${pillY + 23}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#4338ca" style="font-variant-numeric:tabular-nums;">${rateText} →</text>
+            </g>
+          `;
+        }
+
+        // Draw vertical bars and column headers
+        stages.forEach((st, i) => {
+          const x = colX(i);
+          const cx = x + colW / 2;
+          const topY = colTopY(i);
+          const bh = chartBottom - topY;
+          const fill = st.isFinal ? "url(#gaBarFinalGrad)" : "url(#gaBarGrad)";
+
+          // Header block above chart
+          svg += `<rect x="${x}" y="8" width="${colW}" height="108" rx="10" fill="${st.highlightCost ? '#eef2ff' : '#ffffff'}" stroke="${st.highlightCost ? '#c7d2fe' : '#e2e8f0'}" stroke-width="1.2" />`;
+          svg += `<text x="${cx}" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${st.title}</text>`;
+          svg += `<text x="${cx}" y="40" text-anchor="middle" font-size="9.8" font-weight="500" fill="#64748b">${st.sub}</text>`;
+          svg += `<text x="${cx}" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="${st.isFinal ? '#059669' : '#0f172a'}" style="font-variant-numeric:tabular-nums;">${st.displayCount}</text>`;
+
+          // % of base (Clicks or Leads)
+          let pctText = "—";
+          if (!baseClicks && i === 0) {
+            pctText = "來源點擊";
+          } else if (denom > 0) {
+            pctText = denomLabel + " " + ((st.count / denom) * 100).toFixed(i >= 4 ? 2 : 1) + "%";
+          }
+          svg += `<text x="${cx}" y="82" text-anchor="middle" font-size="9.8" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${pctText}</text>`;
+
+          // Unit cost pill inside column header
+          const costBg = st.highlightCost ? "#4f46e5" : "#f1f5f9";
+          const costFg = st.highlightCost ? "#ffffff" : "#334155";
+          svg += `
+            <rect x="${cx - 42}" y="90" width="84" height="20" rx="10" fill="${costBg}" />
+            <text x="${cx}" y="103.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="${costFg}" style="font-variant-numeric:tabular-nums;">${st.costLabel} ${st.costVal}</text>
+          `;
+
+          // Column bar
+          svg += `<rect x="${x}" y="${topY}" width="${colW}" height="${bh}" rx="4" fill="${fill}" />`;
+          // Subtle top highlight cap
+          svg += `<rect x="${x}" y="${topY}" width="${colW}" height="${Math.min(4, bh)}" rx="2" fill="#ffffff" opacity="0.28" />`;
+          // Bar value inside/above bar
+          if (bh >= 26) {
+            svg += `<text x="${cx}" y="${topY + bh / 2 + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" style="font-variant-numeric:tabular-nums;">${st.displayCount}</text>`;
+          }
+        });
+
+        // Bottom Abandonment Row (under each transition gap)
+        for (let i = 0; i < 5; i++) {
+          const fromCount = stages[i].count;
+          const toCount = stages[i + 1].count;
+          const xStart = colX(i) + colW;
+          const xEnd = colX(i + 1);
+          const midX = (xStart + xEnd) / 2;
+          const tr = transitions[i];
+
+          const isAnomaly = toCount > fromCount;
+          const lostCount = isAnomaly ? 0 : Math.max(0, fromCount - toCount);
+          const lostPct = (!isAnomaly && fromCount > 0) ? (lostCount / fromCount) * 100 : 0;
+
+          // Connecting downward red stem & triangle arrow
+          const stemColor = isAnomaly ? "#d97706" : "#ef4444";
+          svg += `<line x1="${midX}" y1="${chartBottom}" x2="${midX}" y2="${chartBottom + 20}" stroke="${stemColor}" stroke-width="1.8" />`;
+          svg += `<polygon points="${midX - 5},${chartBottom + 18} ${midX + 5},${chartBottom + 18} ${midX},${chartBottom + 26}" fill="${stemColor}" />`;
+
+          // Abandonment card box
+          const boxW = 92;
+          const boxX = midX - boxW / 2;
+          const boxY = chartBottom + 30;
+          const boxH = 74;
+          svg += `<rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" fill="${isAnomaly ? '#fffbeb' : '#fef2f2'}" stroke="${isAnomaly ? '#fde68a' : '#fecaca'}" stroke-width="1.1" />`;
+
+          svg += `<text x="${midX}" y="${boxY + 17}" text-anchor="middle" font-size="10.2" font-weight="700" fill="${isAnomaly ? '#b45309' : '#991b1b'}">${tr.dropLabel}</text>`;
+          if (tr.dropSub) {
+            svg += `<text x="${midX}" y="${boxY + 28}" text-anchor="middle" font-size="8.6" font-weight="600" fill="${isAnomaly ? '#d97706' : '#dc2626'}">${tr.dropSub}</text>`;
+          }
+          const numY = tr.dropSub ? boxY + 47 : boxY + 41;
+          const pctY = tr.dropSub ? boxY + 63 : boxY + 59;
+
+          const lostLabel = isAnomaly ? "資料異常" : fmtNum(Math.round(lostCount)) + " 人";
+          const pctLabel = isAnomaly ? "高於上層" : (fromCount > 0 ? lostPct.toFixed(1) + "%" : "—");
+
+          svg += `<text x="${midX}" y="${numY}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a" style="font-variant-numeric:tabular-nums;">${lostLabel}</text>`;
+          svg += `<text x="${midX}" y="${pctY}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isAnomaly ? '#d97706' : '#dc2626'}" style="font-variant-numeric:tabular-nums;">${pctLabel}</text>`;
+        }
+
+        // Small axis label on far left
+        svg += `<text x="${colX(0)}" y="${chartBottom + 16}" font-size="9.5" font-weight="700" fill="#94a3b8">階段流失 →</text>`;
+
+        svg += "</svg>";
+        document.getElementById("ga-funnel-wrap").innerHTML = svg;
+      }
+
+      function renderFunnelChart(m) {
+        const isActual = state.calcMode === "actual";
+        const stages = [
+          { label: "曝光 Impressions", count: m.impressions, conv: "—", widthPct: 100, color: "#312e81" },
+          { label: "點擊 Clicks", count: m.clicks, conv: m.impressions > 0 ? fmtPct(m.rates.ctr, 1) : "—", widthPct: 86, color: "#3730a3" },
+          { label: "登記 Leads", count: m.leads, conv: fmtPct(m.rates.optin, 1), widthPct: 72, color: "#4f46e5" },
+          { label: "出席 Attendees", count: m.attendees, conv: fmtPct(m.rates.showup, 1), widthPct: 58, color: "#6366f1" },
+          { label: "留到尾 Engaged", count: m.engaged, conv: fmtPct(m.rates.stay, 1), widthPct: 45, color: "#2563eb" },
+          { label: "預約 / 點擊 Offer", count: m.bookings, conv: fmtPct(m.rates.booking, 1), widthPct: 33, color: "#0284c7" },
+          { label: "成交 Sales", count: m.sales, conv: fmtPct(m.rates.close, 1), widthPct: 22, color: "#059669" }
+        ];
+
+        const W = 540;
+        const rowH = 38;
+        const gap = 8;
+        const padTop = 8;
+        const H = padTop + stages.length * (rowH + gap);
+        const centerX = 272;
+        const maxBarW = 280;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-height:340px;" role="img" aria-label="Webinar 漏斗流失圖表">`;
+        stages.forEach((st, i) => {
+          const y = padTop + i * (rowH + gap);
+          const barW = (st.widthPct / 100) * maxBarW;
+          const x = centerX - barW / 2;
+          const nextW = i < stages.length - 1 ? (stages[i + 1].widthPct / 100) * maxBarW : barW * 0.88;
+          const nextX = centerX - nextW / 2;
+          const pts = `${x},${y} ${x + barW},${y} ${nextX + nextW},${y + rowH} ${nextX},${y + rowH}`;
+          const countText = st.label.includes("成交") && !isActual ? fmtNum(st.count, 1) : fmtNum(Math.round(st.count));
+
+          svg += `
+            <polygon points="${pts}" fill="${st.color}" opacity="0.93" />
+            <text x="6" y="${y + 22}" font-size="11.5" font-weight="700" fill="#1e293b">${st.label.split(" ")[0]}</text>
+            <text x="6" y="${y + 34}" font-size="9.5" fill="#64748b">${st.label.split(" ").slice(1).join(" ")}</text>
+            <text x="${centerX}" y="${y + 24}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" style="font-variant-numeric:tabular-nums;">${countText}</text>
+            <text x="${W - 6}" y="${y + 18}" text-anchor="end" font-size="10.8" font-weight="700" fill="${i === 0 ? '#64748b' : '#4f46e5'}" style="font-variant-numeric:tabular-nums;">${i === 0 ? '漏斗頂層' : '轉換 ' + st.conv}</text>
+            <text x="${W - 6}" y="${y + 32}" text-anchor="end" font-size="9.5" fill="#94a3b8" style="font-variant-numeric:tabular-nums;">${i <= 1 ? '' : (m.clicks > 0 ? '佔點擊 ' + ((st.count / m.clicks) * 100).toFixed(1) + '%' : '')}</text>
+          `;
+        });
+        svg += "</svg>";
+        document.getElementById("funnel-chart-wrap").innerHTML = svg;
+      }
+
+      function getScenarios(base) {
+        const eff = getEffectiveRateState();
+        const pessimistic = computeFromRates(eff, {
+          optin: eff.optin * 0.8,
+          showup: eff.showup * 0.8,
+          close: eff.close * 0.8
+        });
+        const optimized = computeFromRates(eff, {
+          showup: Math.min(95, eff.showup * 1.2),
+          close: Math.min(80, eff.close * 1.2)
+        });
+        return [
+          { key: "pessimistic", label: "悲觀 (-20%)", color: "#dc2626", data: pessimistic },
+          { key: "base", label: state.calcMode === "actual" ? "目前實際" : "目前設定", color: "#4f46e5", data: base, highlight: true },
+          { key: "optimized", label: "優化 (+20% 出席&成交)", color: "#059669", data: optimized }
+        ];
+      }
+
+      function renderScenarioChart(scenarios) {
+        const W = 440;
+        const H = 268;
+        const padL = 56;
+        const padR = 16;
+        const padT = 22;
+        const padB = 46;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+
+        let maxVal = 1;
+        let minVal = 0;
+        scenarios.forEach((sc) => {
+          maxVal = Math.max(maxVal, sc.data.netRevenue, sc.data.totalCost, sc.data.netProfit);
+          minVal = Math.min(minVal, sc.data.netProfit);
+        });
+        const padMax = maxVal * 1.15;
+        const padMin = minVal < 0 ? minVal * 1.2 : 0;
+        const range = padMax - padMin || 1;
+        const yZero = padT + (padMax / range) * chartH;
+
+        const yScale = (v) => padT + ((padMax - v) / range) * chartH;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-height:290px;" role="img" aria-label="情境對比長條圖">`;
+
+        for (let g = 0; g <= 4; g++) {
+          const val = padMin + (range * g) / 4;
+          const y = yScale(val);
+          svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b" style="font-variant-numeric:tabular-nums;">${fmtShortMoney(val)}</text>`;
+        }
+
+        svg += `<line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="#64748b" stroke-width="1.2" />`;
+
+        const groupW = chartW / scenarios.length;
+        const barW = 24;
+        const innerGap = 6;
+
+        scenarios.forEach((sc, idx) => {
+          const gx = padL + idx * groupW + groupW / 2;
+          const bars = [
+            { val: sc.data.netRevenue, fill: "#4f46e5" },
+            { val: sc.data.totalCost, fill: "#94a3b8" },
+            { val: sc.data.netProfit, fill: sc.data.netProfit >= 0 ? "#059669" : "#dc2626" }
+          ];
+          const totalGroupBarsW = bars.length * barW + (bars.length - 1) * innerGap;
+          let startX = gx - totalGroupBarsW / 2;
+
+          bars.forEach((b) => {
+            const yVal = yScale(b.val);
+            const rectY = Math.min(yVal, yZero);
+            const rectH = Math.max(2, Math.abs(yZero - yVal));
+            svg += `<rect x="${startX}" y="${rectY}" width="${barW}" height="${rectH}" rx="4" fill="${b.fill}" />`;
+            const labelY = b.val >= 0 ? rectY - 5 : rectY + rectH + 11;
+            svg += `<text x="${startX + barW / 2}" y="${labelY}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${b.fill}" style="font-variant-numeric:tabular-nums;">${fmtShortMoney(b.val)}</text>`;
+            startX += barW + innerGap;
+          });
+
+          const shortLabel = idx === 0 ? "悲觀 (-20%)" : (idx === 1 ? (state.calcMode === "actual" ? "目前實際" : "目前設定") : "優化 (+20%)");
+          svg += `<text x="${gx}" y="${H - 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${shortLabel}</text>`;
+          svg += `<text x="${gx}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#64748b">ROAS ${sc.data.roas.toFixed(2)}x</text>`;
+        });
+
+        svg += "</svg>";
+        document.getElementById("scenario-chart-wrap").innerHTML = svg;
+      }
+
+      function renderScenarioTable(scenarios) {
+        const tbody = document.getElementById("scenario-tbody");
+        tbody.innerHTML = scenarios.map((sc) => {
+          const d = sc.data;
+          const profitColor = d.netProfit >= 0 ? "color:#059669;font-weight:700;" : "color:#dc2626;font-weight:700;";
+          const salesStr = (sc.highlight && state.calcMode === "actual") ? fmtNum(Math.round(d.sales)) : fmtNum(d.sales, 1);
+          return `
+            <tr class="${sc.highlight ? "highlight-row" : ""}">
+              <td><span class="scenario-tag"><span class="dot" style="background:${sc.color};"></span>${sc.label}</span></td>
+              <td>${fmtNum(Math.round(d.attendees))}</td>
+              <td>${salesStr}</td>
+              <td>${fmtMoney(d.netRevenue, 0)}</td>
+              <td>${fmtMoney(d.totalCost, 0)}</td>
+              <td style="${profitColor}">${fmtMoney(d.netProfit, 0)}</td>
+              <td>${d.roas.toFixed(2)}x</td>
+              <td style="${profitColor}">${(d.roi >= 0 ? "+" : "") + d.roi.toFixed(1)}%</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderDiagnostics(m) {
+        const r = m.rates;
+        const checks = [
+          {
+            name: "點擊率 CTR",
+            value: r.ctr,
+            fmt: m.impressions > 0 ? fmtPct(r.ctr, 1) : "未輸入曝光",
+            bench: "基準 ≥ 1.2%",
+            status: m.impressions <= 0 ? "amber" : r.ctr < 0.8 ? "red" : r.ctr < 1.2 ? "amber" : "green",
+            tip: m.impressions <= 0
+              ? "如希望診斷廣告素材吸引力，建議在左側填寫 Meta Ads 曝光數 (Impressions)。"
+              : r.ctr < 0.8
+              ? "廣告開頭未能吸睛。建議重點測試首 3 秒 Hook（反常識結果/痛點數字）、更換 Reels/短片直度素材及強化縮圖對比。"
+              : r.ctr < 1.2
+              ? "表現中規中矩，可保留現有文案骨架，並用 3 款不同視覺開頭做 A/B Test 嘗試推上 1.5%+。"
+              : "素材吸引力強！建議留意 Frequency 及受眾疲勞度，預備衍生版本方便放大預算。"
+          },
+          {
+            name: "登記率 Opt-in Rate",
+            value: r.optin,
+            fmt: fmtPct(r.optin, 1),
+            bench: "基準 ≥ 25%",
+            status: r.optin < 20 ? "red" : r.optin < 25 ? "amber" : "green",
+            tip: r.optin < 20
+              ? "Landing Page 流失嚴重！檢查標題承諾是否與廣告一致、縮減表單欄位至姓名+WhatsApp/Email，並補上社會認證/學員戰績截圖。"
+              : r.optin < 25
+              ? "可透過加入「即場報名限定 Bonus」及倒數計時器（Scarcity），進一步降低登記猶豫。"
+              : "轉換頁表現理想，流量與 Landing Page 訊息高度匹配（Message Match）。"
+          },
+          {
+            name: "出席率 Show-up Rate",
+            value: r.showup,
+            fmt: fmtPct(r.showup, 1),
+            bench: "基準 ≥ 30%",
+            status: r.showup < 25 ? "red" : r.showup < 30 ? "amber" : "green",
+            tip: r.showup < 25
+              ? "漏斗最大隱形殺手！立即加入 WhatsApp + Email 自動提醒序列（確認即發、前 24 小時、前 1 小時、開場前 10 分鐘）並提供行事曆一鍵加入按鈕。"
+              : r.showup < 30
+              ? "可於登記後 Thank-you Page 放置 60 秒預熱短片，提升出席期待值及現場福利誘因。"
+              : "出席率高於市場水平，提醒流程運作良好。"
+          },
+          {
+            name: "留到尾睇 Offer 率 Engaged",
+            value: r.stay,
+            fmt: fmtPct(r.stay, 1),
+            bench: "基準 ≥ 50%",
+            status: r.stay < 40 ? "red" : r.stay < 50 ? "amber" : "green",
+            tip: r.stay < 40
+              ? "講課節奏過長或太早進入推銷感。建議刪減繁複背景介紹，每 10 分鐘設計互動提問，並預告「留到最後領取專屬工具包/回放」。"
+              : r.stay < 50
+              ? "可將核心 Case Study 移到中後段，維持觀看動力至 Offer 揭示。"
+              : "觀眾專注度高，內容結構成功帶動至成交環節。"
+          },
+          {
+            name: "預約 / 點擊購買率 Offer CTR",
+            value: r.booking,
+            fmt: fmtPct(r.booking, 1),
+            bench: "基準 ≥ 18%",
+            status: r.booking < 12 ? "red" : r.booking < 18 ? "amber" : "green",
+            tip: r.booking < 12
+              ? "CTA 誘因不足或價格錨點不夠清晰。重新整理 Offer Stacking（核心課程 + 限時贈品 + 風險逆轉保證），並展示真實報名表單操作。"
+              : r.booking < 18
+              ? "加入直播限時早鳥名額或首 10 名 1-on-1 覆盤 Bonus，可有效推動即時點擊。"
+              : "觀眾對方案有強烈興趣，CTA 設計到位。"
+          },
+          {
+            name: "成交率 Close Rate",
+            value: r.close,
+            fmt: fmtPct(r.close, 1),
+            bench: "基準 ≥ 10%",
+            status: r.close < 5 ? "red" : r.close < 10 ? "amber" : "green",
+            tip: r.close < 5
+              ? "付款或諮詢跟進環節卡關。建議檢查分期付款選項（FPS / 信用卡免息分期）、在 24 小時內以 WhatsApp 逐一跟進未完成訂單及 FAQ 拆解異議。"
+              : r.close < 10
+              ? "加入 48 小時限時回放及學員見證連環轟炸，可有效拉回「考慮中」的潛在客戶。"
+              : "成交轉換極佳！若產能允許，可考慮逐步測試加價或提升產品階梯（Upsell）。"
+          },
+          {
+            name: "整體 ROAS (實收 / 廣告費)",
+            value: m.roas,
+            fmt: m.roas.toFixed(2) + "x",
+            bench: "健康線 ≥ 2.0x",
+            status: m.roas < 1.5 ? "red" : m.roas < 2.0 ? "amber" : "green",
+            tip: m.roas < 1.0
+              ? "目前處於虧損投放狀態！暫停盲目加碼，先按上方紅色警告次序修復「出席率 / 登記率 / 成交率」三個最大缺口。"
+              : m.roas < 2.0
+              ? "利潤空間偏薄，抗風險能力較低。建議加入後端 Upsell 或高單價陪跑方案拉高 LTV。"
+              : m.roas < 3.5
+              ? "穩健獲利區間！可每 3–4 日按 15%–20% 幅度溫和放大預算，同時密切監控 CPL 變化。"
+              : "極高回報模型！屬於可積極 Scaling 的印鈔級漏斗，重點監察銷售團隊與客服承接力。"
+          }
+        ];
+
+        const order = { red: 0, amber: 1, green: 2 };
+        checks.sort((a, b) => order[a.status] - order[b.status]);
+
+        const badgeMap = {
+          red: { cls: "badge-red", text: "急需優化" },
+          amber: { cls: "badge-amber", text: "有改善空間" },
+          green: { cls: "badge-green", text: "表現健康" }
+        };
+
+        document.getElementById("diag-list").innerHTML = checks.map((c) => `
+          <div class="diag-item status-${c.status}">
+            <div class="diag-head">
+              <span class="diag-name">${c.name}</span>
+              <span class="badge ${badgeMap[c.status].cls}">${badgeMap[c.status].text}</span>
+            </div>
+            <div class="diag-metrics">目前：<strong>${c.fmt}</strong> · ${c.bench}</div>
+            <div class="diag-tip">${c.tip}</div>
+          </div>
+        `).join("");
+
+        // Single-lever +20% sensitivity analysis
+        const eff = getEffectiveRateState();
+        const levers = [
+          { label: "登記率 Opt-in Rate", next: computeFromRates(eff, { optin: Math.min(95, eff.optin * 1.2) }) },
+          { label: "出席率 Show-up Rate", next: computeFromRates(eff, { showup: Math.min(95, eff.showup * 1.2) }) },
+          { label: "留到尾率 Engaged", next: computeFromRates(eff, { stay: Math.min(100, eff.stay * 1.2) }) },
+          { label: "預約/購買點擊率", next: computeFromRates(eff, { booking: Math.min(100, eff.booking * 1.2) }) },
+          { label: "成交率 Close Rate", next: computeFromRates(eff, { close: Math.min(95, eff.close * 1.2) }) },
+          { label: "售價 AOV", next: computeFromRates(eff, { aovHKD: eff.aovHKD * 1.2 }) }
+        ];
+        levers.forEach((lv) => { lv.delta = lv.next.netProfit - m.netProfit; });
+        levers.sort((a, b) => b.delta - a.delta);
+        const best = levers[0];
+
+        document.getElementById("lever-banner").innerHTML = `
+          <div>
+            <strong>最大利潤槓桿：</strong>若單獨將「<strong>${best.label}</strong>」提升 <strong>+20%</strong>，淨利潤將即時增加
+            <strong class="tabular" style="color:#059669;">+${fmtMoney(best.delta, 0)}</strong>（總 ROAS 升至 <strong class="tabular">${best.next.roas.toFixed(2)}x</strong>）
+          </div>
+          <span class="badge badge-indigo">敏感度分析即時計算</span>
+        `;
+      }
+
+      function renderAll() {
+        const base = computeCurrent();
+        renderInlineChips(base);
+        renderKPIs(base);
+        renderGAFunnelChart(base);
+        renderFunnelChart(base);
+        const scenarios = getScenarios(base);
+        renderScenarioChart(scenarios);
+        renderScenarioTable(scenarios);
+        renderDiagnostics(base);
+      }
+
+      function buildSummaryText() {
+        const m = computeCurrent();
+        const eff = getEffectiveRateState();
+        const opt = computeFromRates(eff, {
+          showup: Math.min(95, eff.showup * 1.2),
+          close: Math.min(95, eff.close * 1.2)
+        });
+        const presetName = PRESETS[state.preset] ? PRESETS[state.preset].name : "自訂數據";
+        const modeLabel = state.calcMode === "actual" ? "實戰復盤模式" : "預估規劃模式";
+        const cplDec = state.currency === "USD" ? 2 : 1;
+
+        const dropOptin = Math.max(0, Math.round(m.clicks - m.leads));
+        const dropShow = Math.max(0, Math.round(m.leads - m.attendees));
+        const dropStay = Math.max(0, Math.round(m.attendees - m.engaged));
+        const dropBook = Math.max(0, Math.round(m.engaged - m.bookings));
+        const dropSale = Math.max(0, Math.round(m.bookings - m.sales));
+
+        const lines = [
+          `📊 Webinar KPI & ROI 戰報摘要（${presetName}）`,
+          `模式：${modeLabel}｜貨幣：${state.currency}｜廣告花費：${fmtMoney(m.spend, 0)}`,
+          `──────────────────`,
+          `🔹 流量、名單與單位成本`,
+          `• 曝光 / 點擊：${fmtNum(Math.round(m.impressions))} / ${fmtNum(Math.round(m.clicks))}（CTR ${fmtPct(m.rates.ctr, 2)}｜CPC ${fmtMoney(m.cpc, cplDec)}｜CPM ${fmtMoney(m.cpm, state.currency === "USD" ? 1 : 0)}）`,
+          `• 登記名單 (Leads)：${fmtNum(Math.round(m.leads))} 人（Opt-in ${fmtPct(m.rates.optin, 1)}）｜CPL：${fmtMoney(m.cpl, cplDec)}`,
+          `• 出席人數 (Attendees)：${fmtNum(Math.round(m.attendees))} 人（Show-up ${fmtPct(m.rates.showup, 1)}）｜每出席成本：${fmtMoney(m.cpaAttendee, 0)}`,
+          `• 留尾睇 Offer：${fmtNum(Math.round(m.engaged))} 人（Stay ${fmtPct(m.rates.stay, 1)}）`,
+          `• 預約 / 點擊購買：${fmtNum(Math.round(m.bookings))} 人（${fmtPct(m.rates.booking, 1)}）｜每預約成本：${fmtMoney(m.cpaBooking, 0)}`,
+          `• 成功成交 (Sales)：${state.calcMode === "actual" ? fmtNum(Math.round(m.sales)) : fmtNum(m.sales, 1)} 單（Close ${fmtPct(m.rates.close, 1)}）｜廣告 CPA：${fmtMoney(m.cpaSale, 0)}`,
+          `──────────────────`,
+          `🔻 關鍵階段流失 (Abandonment)`,
+          `• 未登記：${fmtNum(dropOptin)} 人（${m.clicks > 0 ? (100 - m.rates.optin).toFixed(1) : "—"}%）`,
+          `• 未出席 (No-show)：${fmtNum(dropShow)} 人（${m.leads > 0 ? (100 - m.rates.showup).toFixed(1) : "—"}%）`,
+          `• 中途離場：${fmtNum(dropStay)} 人（${m.attendees > 0 ? (100 - m.rates.stay).toFixed(1) : "—"}%）`,
+          `• 未點 Offer：${fmtNum(dropBook)} 人（${m.engaged > 0 ? (100 - m.rates.booking).toFixed(1) : "—"}%）`,
+          `• 未成交：${fmtNum(dropSale)} 人（${m.bookings > 0 ? (100 - m.rates.close).toFixed(1) : "—"}%）`,
+          `──────────────────`,
+          `💰 財務回報`,
+          `• 實收總營業額：${fmtMoney(m.netRevenue, 0)}（AOV ${fmtMoney(state.aovHKD, 0)} × 實收 ${state.collect}%）`,
+          `• 總成本（廣告+固定+分潤）：${fmtMoney(m.totalCost, 0)}`,
+          `• 淨利潤 (Net Profit)：${fmtMoney(m.netProfit, 0)}`,
+          `• ROAS：${m.roas.toFixed(2)}x｜ROI：${(m.roi >= 0 ? "+" : "") + m.roi.toFixed(1)}%`,
+          `──────────────────`,
+          `⚖️ 回本臨界線`,
+          `• 回本 CPL 上限：${fmtMoney(m.beCPL, cplDec)}`,
+          `• 回本成交率下限：${fmtPct(m.beCloseRate, 1)}`,
+          `• 回本最少出席：${Number.isFinite(m.beAttendees) ? fmtNum(Math.ceil(m.beAttendees)) + " 人" : "—"}`,
+          `──────────────────`,
+          `🚀 優化潛力（出席率 & 成交率各 +20%）`,
+          `• 淨利潤可達：${fmtMoney(opt.netProfit, 0)}（ROAS ${opt.roas.toFixed(2)}x）`
+        ];
+        return lines.join("\n");
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-text").textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function copySummary() {
+        const text = buildSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("戰報摘要已複製，可直接貼到 WhatsApp / Slack！");
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("戰報摘要已複製到剪貼簿！");
+        } catch (e) {
+          showToast("複製失敗，請手動選取內容");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function clearActivePreset() {
+        state.preset = "";
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      }
+
+      function applyPreset(presetKey) {
+        const p = PRESETS[presetKey];
+        if (!p) return;
+        const r = deriveRatesFromActual(p.spendHKD, p.actual);
+        state.preset = presetKey;
+        state.mode = p.trafficMode;
+        state.spendHKD = p.spendHKD;
+        state.actImpressions = p.actual.impressions;
+        state.actClicks = p.actual.clicks;
+        state.actLeads = p.actual.leads;
+        state.actAttendees = p.actual.attendees;
+        state.actEngaged = p.actual.engaged;
+        state.actBookings = p.actual.bookings;
+        state.actSales = p.actual.sales;
+        state.cpcHKD = r.cpcHKD;
+        state.cpmHKD = r.cpmHKD;
+        state.ctr = r.ctr;
+        state.optin = r.optin;
+        state.showup = r.showup;
+        state.stay = r.stay;
+        state.booking = r.booking;
+        state.close = r.close;
+        state.aovHKD = p.aovHKD;
+        state.collect = p.collect;
+        state.fixedHKD = p.fixedHKD;
+        state.varpct = p.varpct;
+        saveState();
+        syncInputsFromState();
+        renderAll();
+      }
+
+      function bindEvents() {
+        // Main mode toggle
+        document.getElementById("btn-mode-actual").addEventListener("click", () => {
+          switchCalcMode("actual");
+          showToast("已切換至實戰復盤模式（輸入實際人數）");
+        });
+        document.getElementById("btn-mode-forecast").addEventListener("click", () => {
+          switchCalcMode("forecast");
+          showToast("已切換至預估規劃模式（已沿用目前轉換率）");
+        });
+
+        // GA chart base toggle
+        document.getElementById("ga-base-clicks").addEventListener("click", () => {
+          state.gaBase = "clicks";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+        document.getElementById("ga-base-leads").addEventListener("click", () => {
+          state.gaBase = "leads";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+
+        // Actual spend
+        document.getElementById("act-spend").addEventListener("input", (e) => {
+          const val = parseFloat(e.target.value);
+          if (!Number.isFinite(val) || val < 0) return;
+          state.spendHKD = val * fxDiv();
+          clearActivePreset();
+          saveState();
+          renderAll();
+        });
+
+        // Actual count fields
+        ACTUAL_COUNT_FIELDS.forEach((f) => {
+          document.getElementById(f.id).addEventListener("input", (e) => {
+            const val = parseFloat(e.target.value);
+            if (!Number.isFinite(val) || val < 0) return;
+            state[f.key] = val;
+            clearActivePreset();
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Forecast + Shared money fields (number + range sync)
+        FORECAST_MONEY_FIELDS.concat(SHARED_MONEY_FIELDS).forEach((f) => {
+          const input = document.getElementById("in-" + f);
+          const range = document.getElementById("rg-" + f);
+
+          input.addEventListener("input", () => {
+            const val = parseFloat(input.value);
+            if (!Number.isFinite(val) || val < 0) return;
+            state[f + "HKD"] = val * fxDiv();
+            clearActivePreset();
+            range.value = clamp(val, Number(range.min), Number(range.max));
+            saveState();
+            renderAll();
+          });
+
+          range.addEventListener("input", () => {
+            const val = parseFloat(range.value);
+            state[f + "HKD"] = val * fxDiv();
+            clearActivePreset();
+            input.value = f === "cpc" ? Number(val.toFixed(2)) : Math.round(val);
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Rate fields
+        FORECAST_RATE_FIELDS.concat(SHARED_RATE_FIELDS).forEach((f) => {
+          const input = document.getElementById("in-" + f);
+          const range = document.getElementById("rg-" + f);
+
+          input.addEventListener("input", () => {
+            const val = parseFloat(input.value);
+            if (!Number.isFinite(val) || val < 0) return;
+            state[f] = val;
+            clearActivePreset();
+            range.value = clamp(val, Number(range.min), Number(range.max));
+            saveState();
+            renderAll();
+          });
+
+          range.addEventListener("input", () => {
+            const val = parseFloat(range.value);
+            state[f] = val;
+            clearActivePreset();
+            input.value = val;
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Currency toggle
+        document.getElementById("btn-hkd").addEventListener("click", () => {
+          if (state.currency === "HKD") return;
+          state.currency = "HKD";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+        document.getElementById("btn-usd").addEventListener("click", () => {
+          if (state.currency === "USD") return;
+          state.currency = "USD";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+
+        // Forecast CPC/CPM toggle
+        document.getElementById("mode-cpc").addEventListener("click", () => {
+          state.mode = "cpc";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+        document.getElementById("mode-cpm").addEventListener("click", () => {
+          state.mode = "cpm";
+          saveState();
+          syncInputsFromState();
+          renderAll();
+        });
+
+        // Presets
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyPreset(btn.dataset.preset);
+            showToast("已套用範本：" + PRESETS[btn.dataset.preset].name);
+          });
+        });
+
+        // Reset
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          state.currency = "HKD";
+          state.calcMode = "actual";
+          state.gaBase = "clicks";
+          applyPreset("ai-invest");
+          showToast("已重設為預設值（實戰復盤模式）");
+        });
+
+        // Copy summary
+        document.getElementById("btn-copy").addEventListener("click", copySummary);
+      }
+
+      loadState();
+      syncInputsFromState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
