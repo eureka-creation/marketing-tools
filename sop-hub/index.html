@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GetClient｜廣告影片製作 PM 管理中心</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      /* Owner colors */
+      --owner-writer: #4f46e5;
+      --owner-writer-bg: #eef2ff;
+      --owner-manager: #7c3aed;
+      --owner-manager-bg: #f5f3ff;
+      --owner-instructor: #0284c7;
+      --owner-instructor-bg: #f0f9ff;
+      --owner-fanny: #db2777;
+      --owner-fanny-bg: #fdf2f8;
+      --owner-cam: #d97706;
+      --owner-cam-bg: #fffbeb;
+      --owner-editor: #059669;
+      --owner-editor-bg: #ecfdf5;
+      --owner-media: #0f766e;
+      --owner-media-bg: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .project-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .pill-stat strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .pill-stat.primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .pill-stat.primary strong {
+      color: var(--primary);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 10px 16px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Segmented toggle */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex: 1;
+    }
+    .segmented button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Owner badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .owner-寫稿 { background: var(--owner-writer-bg); color: var(--owner-writer); }
+    .owner-寫稿 .badge-dot { background: var(--owner-writer); }
+    .owner-Marketing { background: var(--owner-manager-bg); color: var(--owner-manager); }
+    .owner-Marketing .badge-dot { background: var(--owner-manager); }
+    .owner-導師 { background: var(--owner-instructor-bg); color: var(--owner-instructor); }
+    .owner-導師 .badge-dot { background: var(--owner-instructor); }
+    .owner-Fanny { background: var(--owner-fanny-bg); color: var(--owner-fanny); }
+    .owner-Fanny .badge-dot { background: var(--owner-fanny); }
+    .owner-攝影師 { background: var(--owner-cam-bg); color: var(--owner-cam); }
+    .owner-攝影師 .badge-dot { background: var(--owner-cam); }
+    .owner-剪片師 { background: var(--owner-editor-bg); color: var(--owner-editor); }
+    .owner-剪片師 .badge-dot { background: var(--owner-editor); }
+    .owner-Media { background: var(--owner-media-bg); color: var(--owner-media); }
+    .owner-Media .badge-dot { background: var(--owner-media); }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Timeline / Gantt */
+    .btn-subtle {
+      color: var(--text-muted);
+      border-color: var(--border);
+      background: transparent;
+    }
+    .btn-subtle:hover {
+      color: #b45309;
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+    .gantt-wrap {
+      display: grid;
+      grid-template-columns: 520px minmax(0, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .gantt-wrap {
+        grid-template-columns: 1fr;
+      }
+      .gantt-left-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+    .gantt-left-pane {
+      border-right: 1px solid var(--border-strong);
+      background: var(--surface);
+      min-width: 0;
+    }
+    .gantt-left-header,
+    .gantt-left-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 90px 150px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .gantt-left-header {
+      height: 52px;
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .gantt-left-row {
+      height: 62px;
+      transition: background 0.12s ease;
+    }
+    .gantt-left-row:last-child { border-bottom: none; }
+    .gantt-left-row:hover { background: #fafbff; }
+    .gantt-left-row.critical { background: #fffdf5; }
+    .gantt-left-row.critical:hover { background: #fff9e6; }
+    .gantt-left-row.is-done { background: #f8fafc; }
+    .gantt-left-row.is-done .gantt-task-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .gantt-task-cell {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .gantt-task-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .gantt-task-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gantt-task-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .gantt-status-cell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .gantt-date-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      padding-left: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gantt-right-pane {
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: var(--surface);
+      -webkit-overflow-scrolling: touch;
+    }
+    .gantt-right-inner {
+      position: relative;
+      min-width: 100%;
+    }
+    .gantt-ruler {
+      display: flex;
+      height: 52px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .gantt-day-head {
+      flex: 0 0 44px;
+      width: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .gantt-day-head.is-weekend {
+      background: #e9eef5;
+    }
+    .gantt-day-head.is-shoot {
+      background: rgba(79, 70, 229, 0.14);
+      border-right-color: rgba(79, 70, 229, 0.25);
+    }
+    .gantt-day-head .dh-offset {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      line-height: 1.2;
+    }
+    .gantt-day-head .dh-date {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .gantt-day-head.is-shoot .dh-offset,
+    .gantt-day-head.is-shoot .dh-date {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .gantt-track-rows {
+      position: relative;
+    }
+    .gantt-shoot-col-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(79, 70, 229, 0.06);
+      border-left: 1px dashed rgba(79, 70, 229, 0.35);
+      border-right: 1px dashed rgba(79, 70, 229, 0.35);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .gantt-track-row {
+      position: relative;
+      height: 62px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent 43px,
+        #f1f5f9 43px,
+        #f1f5f9 44px
+      );
+    }
+    .gantt-track-row:last-child { border-bottom: none; }
+    .gantt-track-row.critical {
+      background-color: #fffdf5;
+    }
+    .gantt-track-row.is-done {
+      background-color: #f8fafc;
+    }
+    .gantt-bar-group {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      height: 26px;
+      pointer-events: auto;
+    }
+    .gantt-bar-group.align-left {
+      flex-direction: row-reverse;
+    }
+    .gantt-bar {
+      position: relative;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .gantt-bar.is-shoot {
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3), 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+    .gantt-bar-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+    .custom-date-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .custom-date-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .custom-date-input {
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      outline: none;
+    }
+    .custom-date-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+    }
+    .custom-date-input.has-custom {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      font-weight: 600;
+    }
+    .custom-clear-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      width: 22px;
+      height: 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .custom-clear-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .adjusted-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      white-space: nowrap;
+      width: fit-content;
+    }
+    .adjusted-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+    .task-checkbox {
+      width: 17px;
+      height: 17px;
+      margin: 2px 0 0;
+      cursor: pointer;
+      accent-color: #10b981;
+      flex-shrink: 0;
+    }
+    .status-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .status-legend-pill .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-legend-pill.todo {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+    .status-legend-pill.todo .status-dot { background: #94a3b8; }
+    .status-legend-pill.doing {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .status-legend-pill.doing .status-dot { background: #f59e0b; }
+    .status-legend-pill.done {
+      background: #d1fae5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    .status-legend-pill.done .status-dot { background: #10b981; }
+    .d-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .d-tag.shoot {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .d-tag.checkpoint {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    /* Alert strip */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 16px;
+    }
+    .callout.warning {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: #92400e;
+    }
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+    .callout.info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: #3730a3;
+    }
+    .callout.success {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    /* Calendar */
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .cal-layout { grid-template-columns: 1fr; }
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cal-month-label {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .cal-dow {
+      background: var(--surface-alt);
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-cell {
+      min-height: 98px;
+      padding: 6px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cal-cell:hover { background: #f8faff; }
+    .cal-cell.other-month { background: #f8fafc; opacity: 0.55; }
+    .cal-cell.selected {
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cal-cell.today .cal-day-num span {
+      background: var(--primary);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+    }
+    .cal-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-left: 3px solid currentColor;
+    }
+    .cal-detail-card {
+      position: sticky;
+      top: 124px;
+    }
+    .detail-event {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    .detail-event:last-child { margin-bottom: 0; }
+    .detail-event h4 {
+      margin: 6px 0 4px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .detail-event p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #059669);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .checklist-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 13px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tr.is-done { background: #f8fafc; }
+    table.data-table tr.is-done .task-name-cell strong {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .status-select {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      outline: none;
+    }
+    .status-ToDo { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    .status-Doing { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .status-Done { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    .note-input {
+      width: 100%;
+      min-width: 180px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: var(--surface);
+      resize: vertical;
+      min-height: 32px;
+    }
+    .note-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Generator */
+    .gen-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .gen-grid { grid-template-columns: 1fr; }
+    }
+    .output-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .output-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .output-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #a5b4fc;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .output-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: #6ee7b7;
+      word-break: break-all;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .bad-example {
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      text-decoration: line-through;
+    }
+    .good-example {
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* SOP tab */
+    .sop-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .sop-layout { grid-template-columns: 1fr; }
+    }
+    .sop-nav {
+      position: sticky;
+      top: 124px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .sop-nav h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .sop-nav a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: all 0.12s ease;
+    }
+    .sop-nav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .sop-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 130px;
+    }
+    .sop-section h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sop-section h3 {
+      margin: 16px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sop-section ul, .sop-section ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .sop-section li { margin-bottom: 6px; }
+    .dodont-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .dodont-box {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+    .dodont-box.do {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+    .dodont-box.dont {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .dodont-box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .dodont-box.do h4 { color: var(--success); }
+    .dodont-box.dont h4 { color: var(--danger); }
+    .dodont-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .aida-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .aida-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .aida-letter {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .aida-card h4 {
+      margin: 4px 0 5px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .aida-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .source-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #fafbff;
+    }
+    .source-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .source-item span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Interactive SOP Execution Checklist (15 items) */
+    .sop-exec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid #10b981;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 130px;
+    }
+    .sop-exec-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sop-exec-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sop-exec-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .sop-exec-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sop-exec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .sop-exec-badge.all-done {
+      background: #d1fae5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    .sop-mini-progress {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .sop-mini-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .sop-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .sop-stage-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sop-stage-box.stage-done {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+    .sop-stage-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sop-stage-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sop-stage-box.stage-done .sop-stage-count {
+      background: #d1fae5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+    .sop-chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .sop-chk-item:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .sop-chk-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sop-chk-item.is-checked {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+    .sop-chk-item.is-checked .sop-chk-label {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+    /* Tab 3 compact summary card linking to Tab 5 SOP Checklist */
+    .sop-summary-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+      text-align: left;
+    }
+    .sop-summary-link-card:hover {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      box-shadow: var(--shadow-sm);
+    }
+    .sop-summary-link-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #065f46;
+      flex-wrap: wrap;
+    }
+    .sop-summary-mini-bar {
+      width: 120px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sop-summary-mini-fill {
+      height: 100%;
+      background: #10b981;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .sop-summary-cta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px 0; }
+      .container { padding: 14px; }
+      .card { padding: 15px; }
+      .cal-cell { min-height: 70px; padding: 4px; }
+      .cal-chip { font-size: 9.5px; padding: 1px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-logo">GC</div>
+          <div>
+            <h1>廣告影片製作 PM 管理中心</h1>
+            <div class="brand-sub">廣告影片製作進度與排期管理中心</div>
+          </div>
+        </div>
+        <div class="project-pill-group">
+          <div class="pill-stat">拍攝日 <strong id="hdr-shoot-date">—</strong></div>
+          <div class="pill-stat primary">目標上架 <strong id="hdr-launch-date">—</strong></div>
+          <div class="pill-stat">跟進進度 <strong id="hdr-progress">0%</strong></div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="SOP 管理中心分頁">
+        <button class="tab-btn active" data-tab="timeline" role="tab" aria-selected="true">
+          <span class="tab-icon">📊</span> 反向倒數時間線
+        </button>
+        <button class="tab-btn" data-tab="calendar" role="tab" aria-selected="false">
+          <span class="tab-icon">📅</span> 月曆檢視
+        </button>
+        <button class="tab-btn" data-tab="checklist" role="tab" aria-selected="false">
+          <span class="tab-icon">✅</span> PM 跟進清單
+        </button>
+        <button class="tab-btn" data-tab="sop" role="tab" aria-selected="false">
+          <span class="tab-icon">📘</span> 完整 SOP 手冊
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TIMELINE -->
+    <section id="tab-timeline" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">反向倒數時間線（Gantt View）</h2>
+            <p class="card-desc">選擇目標<strong>廣告上架日</strong>或<strong>拍攝日</strong>自動計算排期；可直接在<strong>日期</strong>欄修改，或於<strong>狀態</strong>欄切換進度，右側時間線可橫向捲動檢視每日排期。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm btn-subtle" id="btn-reset-custom-dates" style="display:none;">↺ 重設自訂日期</button>
+            <button class="btn btn-sm" id="btn-jump-calendar">📅 在月曆檢視</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="field">
+            <label>項目名稱</label>
+            <input type="text" id="proj-name" placeholder="例：AI 投資策略導師批次" />
+          </div>
+          <div class="field">
+            <label>計算基準模式</label>
+            <div class="segmented" role="group" aria-label="計算基準">
+              <button type="button" id="mode-launch" class="active">以上架日倒數</button>
+              <button type="button" id="mode-shoot">以拍攝日推算</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="anchor-date-label">目標廣告上架日（Launch Date）</label>
+            <input type="date" id="anchor-date" />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <label>快捷設定</label>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" id="btn-preset-next-month" style="flex:1;">下月上架</button>
+              <button class="btn btn-sm" id="btn-preset-6w" style="flex:1;">6 星期後</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">資料搜集開始（開案）</span>
+            <span class="kpi-value" id="kpi-start">—</span>
+            <span class="kpi-sub">D-16（相對拍攝日）</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">交定稿予導師（最少 1 週前）</span>
+            <span class="kpi-value" id="kpi-instructor">—</span>
+            <span class="kpi-sub">D-7 必須發出</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">拍攝日（Shoot Day）</span>
+            <span class="kpi-value" id="kpi-shoot">—</span>
+            <span class="kpi-sub">≥10 條稿 + ≥50 個 Hook</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">第 1 星期初剪檢查點</span>
+            <span class="kpi-value" id="kpi-w1">—</span>
+            <span class="kpi-sub">D+7 強制檢視 First Draft</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">最終交付 &amp; 上架</span>
+            <span class="kpi-value" id="kpi-launch">—</span>
+            <span class="kpi-sub">完整 2 星期剪接後（D+15）</span>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <span>⚠️</span>
+          <div><strong>關鍵檢查點提醒：</strong> 導師必須於拍攝日<strong>至少 1 星期前（D-7）</strong>收到定稿；剪片期預留<strong>完整 2 星期（D+1 至 D+14）</strong>，但必須於<strong>第 1 星期（D+7）</strong>主動索取 First Draft Batch，絕對嚴禁等到第 2 星期先睇片。</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div class="legend" id="timeline-legend"></div>
+          <span style="font-size:12px; color:var(--text-muted);" id="timeline-span-label">預設跨度：<strong>32 日</strong>（D-16 → D+15）</span>
+        </div>
+
+        <div class="gantt-wrap" id="gantt-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CALENDAR -->
+    <section id="tab-calendar" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">互動月曆檢視（狀態顏色同步）</h2>
+            <p class="card-desc">依任務狀態著色（灰 To Do／黃 Doing／綠 Done），自訂日期會自動移動對應色塊；點擊日期即可於右側查看詳情與快速切換狀態。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-cal-shoot">跳至拍攝月</button>
+            <button class="btn btn-sm" id="btn-cal-launch">跳至上架月</button>
+          </div>
+        </div>
+
+        <div class="legend" id="calendar-legend" style="margin-bottom:14px;"></div>
+
+        <div class="cal-layout">
+          <div>
+            <div class="cal-nav">
+              <button class="btn btn-sm" id="btn-cal-prev">← 上個月</button>
+              <div class="cal-month-label" id="cal-month-label">—</div>
+              <button class="btn btn-sm" id="btn-cal-next">下個月 →</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+
+          <div class="card cal-detail-card" style="margin-bottom:0;">
+            <h3 class="card-title" id="cal-detail-title">請點擊月曆日期</h3>
+            <p class="card-desc" id="cal-detail-sub" style="margin-bottom:12px;">檢視當日負責角色、任務要求及跟進狀態</p>
+            <div id="cal-detail-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">PM 跟進清單（自動儲存至瀏覽器）</h2>
+            <p class="card-desc">可直接勾選完成、切換 <strong>To Do / Doing / Done</strong> 狀態、自訂實際／排期日及輸入備註，所有改動即時同步至時間線與月曆並儲存於 <code>localStorage</code>。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-reset-custom-dates-chk">↺ 重設自訂日期</button>
+            <button class="btn btn-primary btn-sm" id="btn-export-csv">⬇️ 匯出 CSV（Excel）</button>
+            <button class="btn btn-danger btn-sm" id="btn-reset-checklist">重設清單</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>整體完成進度（<span id="chk-done-count">0</span> / <span id="chk-total-count">0</span> 項已完成）</span>
+            <span id="chk-pct" style="color:var(--primary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="chk-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <button type="button" class="sop-summary-link-card" id="btn-jump-sop-checklist">
+          <div class="sop-summary-link-main">
+            <span>✅</span>
+            <span id="tab3-sop-summary-text">SOP 細節核對進度：0 / 15 項（點擊前往勾選）</span>
+            <div class="sop-summary-mini-bar" aria-hidden="true">
+              <div class="sop-summary-mini-fill" id="tab3-sop-summary-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <span class="sop-summary-cta">前往勾選 →</span>
+        </button>
+
+        <div class="filter-row">
+          <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">篩選負責人：</span>
+          <div id="owner-filters" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+        <div class="filter-row" style="margin-top:-6px;">
+          <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">篩選狀態：</span>
+          <div id="status-filters" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="checklist-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:42px; text-align:center;">完成</th>
+                <th style="width:76px;">相對日</th>
+                <th style="width:100px;">預計日期</th>
+                <th style="width:154px;">實際／排期日</th>
+                <th>任務與關鍵要求</th>
+                <th style="width:128px;">負責人</th>
+                <th style="width:108px;">狀態</th>
+                <th style="width:200px;">PM 跟進備註</th>
+              </tr>
+            </thead>
+            <tbody id="checklist-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SOP REFERENCE -->
+    <section id="tab-sop" class="tab-panel" role="tabpanel">
+      <div class="sop-layout">
+        <aside class="sop-nav">
+          <h3>快速搜尋與目錄</h3>
+          <div class="field" style="margin-bottom:12px;">
+            <input type="search" id="sop-search" placeholder="搜尋關鍵字（例：AIDA、Fanny）" />
+          </div>
+          <a href="#sop-exec-checklist">0. 執行核對清單（15 項）</a>
+          <a href="#sop-purpose">1. 目的與背景</a>
+          <a href="#sop-research">2. 資料搜集 5 大來源</a>
+          <a href="#sop-script">3. 撰稿規範與 AIDA 公式</a>
+          <a href="#sop-schedule">4. 排期與拍攝流程</a>
+          <a href="#sop-post">5. 後期、命名與追蹤</a>
+          <a href="#sop-dodont">6. Do / Don't 核對清單</a>
+        </aside>
+
+        <div id="sop-content">
+          <div class="sop-exec-card" id="sop-exec-checklist">
+            <div class="sop-exec-header">
+              <div>
+                <h2>✅ SOP 執行核對清單（15 項）</h2>
+                <p>逐項核對每個 SOP 執行細節，勾選進度自動儲存於瀏覽器，並同步顯示於「PM 跟進清單」。</p>
+              </div>
+              <div class="sop-exec-actions">
+                <span class="sop-exec-badge" id="sop-exec-counter">已完成 0 / 15</span>
+                <button type="button" class="btn btn-sm" id="btn-reset-sop-checklist">↺ 重設清單</button>
+              </div>
+            </div>
+            <div class="sop-mini-progress" aria-label="SOP 執行核對清單進度">
+              <div class="sop-mini-progress-fill" id="sop-exec-progress-fill" style="width:0%;"></div>
+            </div>
+            <div class="sop-stage-grid" id="sop-exec-stages"></div>
+          </div>
+
+          <div class="sop-section" id="sop-purpose">
+            <h2>🎯 1. 目的：預防 Facebook 廣告疲勞（Ad Fatigue）</h2>
+            <p style="font-size:14px; color:var(--text-secondary); margin:0;">
+              Facebook 廣告若長期重複投放相同素材，會出現 <strong>廣告疲勞（Ad Fatigue）</strong>，導致點擊率下降及獲客成本上升。因此團隊必須持續、有系統地製作新的導師廣告影片，確保 Media Buyer 定期有高質素的新 Ad 及 Hook 可供測試及輪替。
+            </p>
+          </div>
+
+          <div class="sop-section" id="sop-research">
+            <h2>🔍 2. 寫稿前資料搜集（5 大靈感來源）</h2>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin:0 0 8px;">開筆撰稿前，必須先從以下 5 個指定來源收集靈感與市場角度：</p>
+            <div class="source-grid">
+              <div class="source-item">
+                <strong>1. Facebook Ad Library</strong>
+                <span>觀察競爭對手及同類課程正在投放的廣告、切入點及視覺風格。</span>
+              </div>
+              <div class="source-item">
+                <strong>2. 導師背景資料 &amp; Blueprint</strong>
+                <span>深入了解導師履歷、教學強項、成功案例及目標受眾 Blueprint。</span>
+              </div>
+              <div class="source-item">
+                <strong>3. 內部「廣告資料庫」資料夾</strong>
+                <span>翻查過往已驗證的爆款結構、參考素材及歷史數據經驗。</span>
+              </div>
+              <div class="source-item">
+                <strong>4. Discord <code>#social-media</code> 頻道</strong>
+                <span>緊貼團隊最新討論、熱門議題、靈感連結及即時市場趨勢。</span>
+              </div>
+              <div class="source-item">
+                <strong>5. WhatsApp「GC 學習台」</strong>
+                <span>追蹤學員真實提問、社群熱話及內部案例分享。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sop-section" id="sop-script">
+            <h2>✍️ 3. 撰寫廣告稿與審批準備</h2>
+            <ul>
+              <li><strong>最低產量要求：</strong>每批次必須撰寫 <strong>至少 10 條完整廣告稿</strong>，並額外準備 <strong>至少 50 條額外 Hook</strong>，方便拍攝時一併錄製，日後隨時可快速配搭更多廣告版本。</li>
+              <li><strong>首 3 秒 Visual Hook：</strong>開場前 3 秒必須有明確的 <strong>Visual Hook（視覺鉤子）</strong>，透過動作、道具、畫面反差或視覺變化即時引發好奇心。</li>
+              <li><strong>審批與成長：</strong>完成後提交 <strong>Marketing Manager</strong> 審閱及修訂；寫稿人員應從修改意見中學習，持續提升撰稿及轉化技巧。</li>
+              <li><strong>整理拍攝稿：</strong>將定稿包裝成清晰易讀的 <strong>Shoot-Ready Ad Scripts</strong>，列明編號、Visual Hook、台詞及畫面提示。</li>
+            </ul>
+
+            <h3>核心架構：AIDA 公式</h3>
+            <div class="aida-grid">
+              <div class="aida-card">
+                <div class="aida-letter">A</div>
+                <h4>Attention（注意）</h4>
+                <p>首 3 秒 Visual Hook + 反直覺／痛點開場，即時抓住目標受眾。</p>
+              </div>
+              <div class="aida-card">
+                <div class="aida-letter">I</div>
+                <h4>Interest（興趣）</h4>
+                <p>道出受眾常見困境或誤區，讓觀眾產生「講中我心聲」的共鳴。</p>
+              </div>
+              <div class="aida-card">
+                <div class="aida-letter">D</div>
+                <h4>Desire（渴望）</h4>
+                <p>以導師經驗、案例或方法論建立信任，引發進一步學習的期待。</p>
+              </div>
+              <div class="aida-card">
+                <div class="aida-letter">A</div>
+                <h4>Action（行動）</h4>
+                <p>清晰引導報名參加 <strong>免費網上分享會 / Webinar</strong>，切忌硬銷。</p>
+              </div>
+            </div>
+
+            <div class="callout danger" style="margin-top:12px; margin-bottom:0;">
+              <span>🚫</span>
+              <div><strong>廣告目標紅線：</strong><strong>絕對不要在廣告內直接推銷付費課程！</strong> 廣告唯一目的是吸引目標觀眾報名並出席 <strong>免費網上分享會 / Webinar</strong>。</div>
+            </div>
+          </div>
+
+          <div class="sop-section" id="sop-schedule">
+            <h2>🎬 4. 排期與拍攝執行</h2>
+            <ol>
+              <li><strong>提前最少 1 星期交稿予導師（D-7）：</strong>將已定稿的廣告稿發送給導師，確保有足夠時間審閱及提出修改。</li>
+              <li><strong>與 Fanny 協調預約導師檔期：</strong>待導師確認或完成修訂後，協調 <strong>Fanny</strong> 落實導師的拍攝時間表。</li>
+              <li><strong>拍攝前交稿予攝影師（Cam Man）：</strong>開拍前將最終稿件交給攝影師／Cam Man，讓他們預先規劃分鏡、燈光及 Visual Hook 拍法。</li>
+              <li><strong>執行拍攝：</strong>與導師按 Shoot-Ready Script 完成正片及 50+ 額外 Hook 拍攝。</li>
+            </ol>
+          </div>
+
+          <div class="sop-section" id="sop-post">
+            <h2>✂️ 5. 後期製作、命名與追蹤</h2>
+            <ol>
+              <li><strong>上載 Raw Footage + 提供稿件：</strong>將拍攝所得原始素材上載至指定的 <strong>Project 資料夾</strong> 供剪片師取用，並同步提供 <strong>最終稿件</strong> 作參考。</li>
+              <li><strong>確認確切交期（預留完整 2 星期）：</strong>與剪片師確認 Exact Completion Date，給予 <strong>完整 2 星期（14 日）</strong> 進行剪接。</li>
+              <li><strong>第 1 星期強制檢查點（First Draft Batch）：</strong>於剪接期剛過 <strong>1 星期（D+7）</strong> 時，主動要求交付 <strong>第一批初剪</strong>，確保有足夠時間修訂。<strong>切勿等到第 2 星期到期日才第一次審片！</strong></li>
+              <li><strong>維護專屬 Video Ad Excel Tracker：</strong>每個項目獨立建立及更新 Excel 追蹤表，記錄每條影片的進度與投放狀態。</li>
+              <li><strong>統一命名及專屬 Ad Code：</strong>嚴禁將檔案命名為 <span class="bad-example">新影片</span>；每條影片必須重新命名並分配唯一 <strong>Ad Code</strong>，方便 <strong>Media Buyer</strong> 準確上架及追蹤數據。</li>
+            </ol>
+          </div>
+
+          <div class="sop-section" id="sop-dodont">
+            <h2>⚖️ 6. Do / Don't 紅綠燈核對清單</h2>
+            <div class="dodont-grid">
+              <div class="dodont-box do">
+                <h4>✅ MUST DO（必須做到）</h4>
+                <ul>
+                  <li>寫稿前搜齊 5 大來源（Ad Library、導師資料/Blueprint、廣告資料庫、Discord <code>#social-media</code>、WhatsApp「GC 學習台」）。</li>
+                  <li>每批最少 <strong>10 條廣告 + 50 條額外 Hook</strong>。</li>
+                  <li>採用 <strong>AIDA 公式</strong> 及 <strong>首 3 秒 Visual Hook</strong>。</li>
+                  <li>廣告目標集中導流至 <strong>免費網上分享會 / Webinar</strong>。</li>
+                  <li>拍攝前 <strong>至少 1 星期</strong> 交定稿予導師。</li>
+                  <li>剪接給予 <strong>完整 2 星期</strong>，並於 <strong>第 1 星期</strong> 檢視 First Draft Batch。</li>
+                  <li>維護獨立 Excel Tracker，為每條影片配專屬 <strong>Ad Code</strong>。</li>
+                </ul>
+              </div>
+              <div class="dodont-box dont">
+                <h4>❌ NEVER DO（絕對禁止）</h4>
+                <ul>
+                  <li><strong>嚴禁</strong>在廣告內直接推銷付費課程。</li>
+                  <li><strong>嚴禁</strong>省略首 3 秒 Visual Hook。</li>
+                  <li><strong>嚴禁</strong>導師未確認稿件就急忙預約開拍。</li>
+                  <li><strong>嚴禁</strong>未事先發稿予攝影師（Cam Man）就到場拍攝。</li>
+                  <li><strong>嚴禁</strong>等到第 2 星期交貨日才第一次審閱初剪。</li>
+                  <li><strong>嚴禁</strong>將檔案命名為「新影片」或含糊檔名（如 <code>final_final</code>）。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Constants & Master Data ----------
+      const STORAGE_KEY = 'gc_video_ad_sop_state_v1';
+
+      const OWNERS = [
+        { key: '寫稿', label: '寫稿', color: '#4f46e5', bg: '#eef2ff', css: 'owner-寫稿' },
+        { key: 'Marketing Manager', label: 'Marketing Manager', color: '#7c3aed', bg: '#f5f3ff', css: 'owner-Marketing' },
+        { key: '導師', label: '導師', color: '#0284c7', bg: '#f0f9ff', css: 'owner-導師' },
+        { key: 'Fanny', label: 'Fanny', color: '#db2777', bg: '#fdf2f8', css: 'owner-Fanny' },
+        { key: '攝影師', label: '攝影師', color: '#d97706', bg: '#fffbeb', css: 'owner-攝影師' },
+        { key: '剪片師', label: '剪片師', color: '#059669', bg: '#ecfdf5', css: 'owner-剪片師' },
+        { key: 'Media Buyer', label: 'Media Buyer', color: '#0f766e', bg: '#f0fdfa', css: 'owner-Media' }
+      ];
+
+      const OWNER_MAP = Object.fromEntries(OWNERS.map(o => [o.key, o]));
+
+      const STATUSES = ['To Do', 'Doing', 'Done'];
+      const STATUS_META = {
+        'To Do': { key: 'To Do', css: 'ToDo', text: '#64748b', bg: '#f1f5f9', bar: '#94a3b8', border: '#cbd5e1', pillClass: 'todo' },
+        'Doing': { key: 'Doing', css: 'Doing', text: '#b45309', bg: '#fef3c7', bar: '#f59e0b', border: '#fde68a', pillClass: 'doing' },
+        'Done': { key: 'Done', css: 'Done', text: '#047857', bg: '#d1fae5', bar: '#10b981', border: '#6ee7b7', pillClass: 'done' }
+      };
+
+      function normalizeStatus(raw) {
+        if (raw === 'To Do' || raw === 'Doing' || raw === 'Done') return raw;
+        if (raw === '已完成') return 'Done';
+        if (raw === '進行中' || raw === '待審批') return 'Doing';
+        return 'To Do';
+      }
+
+      function statusMeta(status) {
+        return STATUS_META[normalizeStatus(status)];
+      }
+
+      // Relative offsets anchored to Shoot Day (D = 0). Total span: -16 to +15 (32 days).
+      const MILESTONES = [
+        {
+          id: 'm1',
+          startOffset: -16,
+          endOffset: -15,
+          title: '資料搜集與靈感收集',
+          desc: '查閱 Facebook Ad Library、導師背景與 Blueprint、內部「廣告資料庫」、Discord #social-media 及 WhatsApp「GC 學習台」',
+          owner: '寫稿',
+          phase: '資料搜集'
+        },
+        {
+          id: 'm2',
+          startOffset: -14,
+          endOffset: -11,
+          title: '撰寫 ≥10 條廣告稿 + ≥50 條額外 Hook',
+          desc: '採用 AIDA 公式；首 3 秒 Visual Hook 挑起好奇心；嚴禁直接推銷付費課程（只導流免費網上分享會 / Webinar）',
+          owner: '寫稿',
+          phase: '撰稿準備'
+        },
+        {
+          id: 'm3',
+          startOffset: -10,
+          endOffset: -9,
+          title: 'Marketing Manager 審閱及修訂',
+          desc: '提交初稿審閱，按回饋修改並吸收撰稿技巧，整理成可拍攝的 Shoot-Ready Ad Scripts',
+          owner: 'Marketing Manager',
+          phase: '撰稿準備'
+        },
+        {
+          id: 'm4',
+          startOffset: -7,
+          endOffset: -6,
+          title: '交定稿予導師（最少提前 1 星期）',
+          desc: '於拍攝日至少 7 日前將最終稿件發送予導師，預留時間讓導師審閱及提出修改',
+          owner: '導師',
+          phase: '排期拍攝',
+          critical: true
+        },
+        {
+          id: 'm5',
+          startOffset: -5,
+          endOffset: -4,
+          title: '協調 Fanny 預約導師拍攝檔期',
+          desc: '導師確認／修訂稿件後，聯絡 Fanny 敲定並鎖定導師的拍攝時間表與場地',
+          owner: 'Fanny',
+          phase: '排期拍攝'
+        },
+        {
+          id: 'm6',
+          startOffset: -2,
+          endOffset: -1,
+          title: '發送定稿予攝影師（Cam Man）',
+          desc: '拍攝日前發送 Shoot-Ready 稿件予攝影師，以便預先規劃鏡位、燈光及 Visual Hook 拍法',
+          owner: '攝影師',
+          phase: '排期拍攝'
+        },
+        {
+          id: 'm7',
+          startOffset: 0,
+          endOffset: 0,
+          title: '執行拍攝日（Shoot Day）',
+          desc: '與導師完成 ≥10 條廣告正片及額外 Hook 拍攝，即時確認畫面、收音及 Visual Hook 效果',
+          owner: '導師',
+          phase: '排期拍攝',
+          isShoot: true
+        },
+        {
+          id: 'm8',
+          startOffset: 1,
+          endOffset: 1,
+          title: '上載 Raw Footage + 提供稿件 + 確認 2 週交期',
+          desc: '將 Raw Footage 上載至指定 Project 資料夾並附上稿件參考，與剪片師白紙黑字確認 2 星期後的確切完工日期',
+          owner: '剪片師',
+          phase: '後期製作'
+        },
+        {
+          id: 'm9',
+          startOffset: 7,
+          endOffset: 7,
+          title: '第 1 星期強制檢查點：First Draft Batch',
+          desc: '剪接期一半時主動索取第一批初剪，預留時間修改；嚴禁等到第 2 星期先睇片',
+          owner: '剪片師',
+          phase: '後期製作',
+          critical: true
+        },
+        {
+          id: 'm10',
+          startOffset: 8,
+          endOffset: 14,
+          title: '修訂、最終交付及統一命名／Ad Code',
+          desc: '完成所有修改（完整 2 星期剪接期）；重新命名並分配專屬 Ad Code，嚴禁命名為「新影片」',
+          owner: '剪片師',
+          phase: '後期製作'
+        },
+        {
+          id: 'm11',
+          startOffset: 15,
+          endOffset: 15,
+          title: '更新 Excel 追蹤表並交 Media Buyer 上架',
+          desc: '核對 Video Ad Excel Tracker，以專屬 Ad Code 準確交付 Media Buyer 啟動投放',
+          owner: 'Media Buyer',
+          phase: '上架追蹤',
+          isLaunch: true
+        }
+      ];
+
+      // ---------- Date helpers (local-safe, no UTC shift) ----------
+      function parseLocalDate(str) {
+        if (!str) return new Date();
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatISODate(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(date, days) {
+        const next = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        next.setDate(next.getDate() + days);
+        return next;
+      }
+
+      function formatDisplayDate(date) {
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${date.getFullYear()}/${m}/${d}`;
+      }
+
+      function formatShortDate(date) {
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${m}/${d}`;
+      }
+
+      function weekdayLabel(date) {
+        return ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
+      }
+
+      function dLabel(offset) {
+        if (offset === 0) return 'D-0';
+        return offset > 0 ? `D+${offset}` : `D${offset}`;
+      }
+
+      function defaultLaunchDate() {
+        const now = new Date();
+        return formatISODate(addDays(now, 35));
+      }
+
+      // ---------- State ----------
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              projectName: parsed.projectName || '導師廣告批次（示例）',
+              anchorMode: parsed.anchorMode === 'shoot' ? 'shoot' : 'launch',
+              anchorDate: parsed.anchorDate || defaultLaunchDate(),
+              tasks: parsed.tasks || {}
+            };
+          }
+        } catch (e) { /* ignore storage errors */ }
+        return {
+          projectName: '導師廣告批次（示例）',
+          anchorMode: 'launch',
+          anchorDate: defaultLaunchDate(),
+          tasks: {}
+        };
+      }
+
+      const state = loadState();
+      let ownerFilter = '全部';
+      let statusFilter = '全部';
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* ignore quota errors */ }
+      }
+
+      function getShootDate() {
+        const anchor = parseLocalDate(state.anchorDate);
+        return state.anchorMode === 'launch' ? addDays(anchor, -15) : anchor;
+      }
+
+      function getAutoMilestoneDates(m) {
+        const shoot = getShootDate();
+        return {
+          start: addDays(shoot, m.startOffset),
+          end: addDays(shoot, m.endOffset)
+        };
+      }
+
+      function getMilestoneDates(m) {
+        const auto = getAutoMilestoneDates(m);
+        const t = getTaskState(m.id);
+        if (t.customDate && /^\d{4}-\d{2}-\d{2}$/.test(t.customDate)) {
+          const customStart = parseLocalDate(t.customDate);
+          const dur = m.endOffset - m.startOffset;
+          return {
+            start: customStart,
+            end: addDays(customStart, dur),
+            autoStart: auto.start,
+            autoEnd: auto.end,
+            isAdjusted: true,
+            customDate: t.customDate
+          };
+        }
+        return {
+          start: auto.start,
+          end: auto.end,
+          autoStart: auto.start,
+          autoEnd: auto.end,
+          isAdjusted: false,
+          customDate: ''
+        };
+      }
+
+      function getTaskState(id) {
+        if (!state.tasks[id]) {
+          state.tasks[id] = { status: 'To Do', note: '', customDate: '' };
+        } else {
+          state.tasks[id].status = normalizeStatus(state.tasks[id].status);
+          if (typeof state.tasks[id].customDate !== 'string') state.tasks[id].customDate = '';
+          if (typeof state.tasks[id].note !== 'string') state.tasks[id].note = '';
+        }
+        return state.tasks[id];
+      }
+
+      function setTaskStatus(id, newStatus) {
+        getTaskState(id).status = normalizeStatus(newStatus);
+        saveState();
+        renderTimeline();
+        renderChecklist();
+        if (document.getElementById('tab-calendar').classList.contains('active')) {
+          renderCalendar();
+        }
+      }
+
+      function setTaskCustomDate(id, isoDate) {
+        const val = isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate) ? isoDate : '';
+        getTaskState(id).customDate = val;
+        saveState();
+        renderTimeline();
+        renderChecklist();
+        if (document.getElementById('tab-calendar').classList.contains('active')) {
+          renderCalendar();
+        }
+      }
+
+      function resetAllCustomDates() {
+        const hasAny = MILESTONES.some(m => getTaskState(m.id).customDate);
+        if (!hasAny) {
+          showToast('目前沒有自訂日期需要重設');
+          return;
+        }
+        if (!confirm('確定要重設所有自訂日期，回復為系統自動計算排期嗎？（狀態與備註會保留）')) return;
+        Object.keys(state.tasks).forEach(k => {
+          if (state.tasks[k]) state.tasks[k].customDate = '';
+        });
+        saveState();
+        renderTimeline();
+        renderChecklist();
+        if (document.getElementById('tab-calendar').classList.contains('active')) {
+          renderCalendar();
+        }
+        showToast('已重設所有自訂日期');
+      }
+
+      // Calendar cursor state
+      const initialShoot = getShootDate();
+      let calYear = initialShoot.getFullYear();
+      let calMonth = initialShoot.getMonth();
+      let selectedCalISO = formatISODate(initialShoot);
+
+      // ---------- Utilities ----------
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function ownerBadge(ownerKey) {
+        const o = OWNER_MAP[ownerKey] || OWNERS[0];
+        return `<span class="badge ${o.css}"><span class="badge-dot"></span>${escapeHtml(o.label)}</span>`;
+      }
+
+      function downloadCSV(filename, rows) {
+        const csvContent = '\uFEFF' + rows.map(row =>
+          row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
+        ).join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // ---------- Tabs ----------
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+        });
+        if (tabId === 'calendar') renderCalendar();
+        if (tabId === 'checklist') renderChecklist();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-jump-calendar').addEventListener('click', () => {
+        const shoot = getShootDate();
+        calYear = shoot.getFullYear();
+        calMonth = shoot.getMonth();
+        selectedCalISO = formatISODate(shoot);
+        switchTab('calendar');
+      });
+
+      // ---------- Legend ----------
+      function renderLegend(targetId) {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        el.innerHTML = STATUSES.map(s => {
+          const sm = statusMeta(s);
+          return `<span class="status-legend-pill ${sm.pillClass}"><span class="status-dot"></span>${escapeHtml(s)}</span>`;
+        }).join('');
+      }
+
+      // ---------- Header & KPIs ----------
+      function renderHeaderAndKPIs() {
+        const shoot = getShootDate();
+        const start = addDays(shoot, -16);
+        const instructor = addDays(shoot, -7);
+        const w1 = addDays(shoot, 7);
+        const launch = addDays(shoot, 15);
+
+        document.getElementById('hdr-shoot-date').textContent = formatShortDate(shoot);
+        document.getElementById('hdr-launch-date').textContent = formatShortDate(launch);
+
+        const doneCount = MILESTONES.filter(m => getTaskState(m.id).status === 'Done').length;
+        const pct = Math.round((doneCount / MILESTONES.length) * 100);
+        document.getElementById('hdr-progress').textContent = `${pct}%`;
+
+        document.getElementById('kpi-start').textContent = formatShortDate(start);
+        document.getElementById('kpi-instructor').textContent = formatShortDate(instructor);
+        document.getElementById('kpi-shoot').textContent = formatShortDate(shoot);
+        document.getElementById('kpi-w1').textContent = formatShortDate(w1);
+        document.getElementById('kpi-launch').textContent = formatShortDate(launch);
+      }
+
+      function diffDays(baseDate, targetDate) {
+        const msPerDay = 86400000;
+        const utcBase = Date.UTC(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+        const utcTarget = Date.UTC(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+        return Math.round((utcTarget - utcBase) / msPerDay);
+      }
+
+      // ---------- Tab 1: Timeline ----------
+      function renderTimeline() {
+        renderHeaderAndKPIs();
+
+        const container = document.getElementById('gantt-container');
+        const shoot = getShootDate();
+        let minOffset = -16;
+        let maxOffset = 15;
+
+        MILESTONES.forEach(m => {
+          const d = getMilestoneDates(m);
+          const sOff = diffDays(shoot, d.start);
+          const eOff = diffDays(shoot, d.end);
+          if (sOff < minOffset) minOffset = sOff;
+          if (eOff > maxOffset) maxOffset = eOff;
+        });
+
+        const totalSpan = maxOffset - minOffset + 1;
+        const DAY_W = 44;
+        const trackTotalW = totalSpan * DAY_W;
+
+        const adjustedCount = MILESTONES.filter(m => getTaskState(m.id).customDate).length;
+        const resetBtn = document.getElementById('btn-reset-custom-dates');
+        if (resetBtn) {
+          resetBtn.style.display = adjustedCount > 0 ? 'inline-flex' : 'none';
+        }
+
+        const spanEl = document.getElementById('timeline-span-label');
+        if (spanEl) {
+          spanEl.innerHTML = `顯示跨度：<strong>${totalSpan} 日</strong>（${dLabel(minOffset)} → ${dLabel(maxOffset)}）${adjustedCount ? ` · <span style="color:#b45309; font-weight:700;">${adjustedCount} 項已調整</span>` : ''} · <span style="color:var(--text-muted);">右側可橫向捲動</span>`;
+        }
+
+        // Day-by-day ruler header
+        const dayHeaders = [];
+        for (let off = minOffset; off <= maxOffset; off++) {
+          const curDate = addDays(shoot, off);
+          const isShootDay = off === 0;
+          const isWeekend = curDate.getDay() === 0 || curDate.getDay() === 6;
+          const offText = isShootDay ? 'D0' : dLabel(off);
+          dayHeaders.push(`
+            <div class="gantt-day-head ${isShootDay ? 'is-shoot' : ''} ${isWeekend && !isShootDay ? 'is-weekend' : ''}" title="${formatDisplayDate(curDate)}（週${weekdayLabel(curDate)}）">
+              <span class="dh-offset">${offText}</span>
+              <span class="dh-date">${formatShortDate(curDate)}</span>
+            </div>
+          `);
+        }
+
+        const shootColLeft = (0 - minOffset) * DAY_W;
+
+        const leftRowsHtml = MILESTONES.map(m => {
+          const { start, end, isAdjusted } = getMilestoneDates(m);
+          const t = getTaskState(m.id);
+          const sm = statusMeta(t.status);
+          const isDone = t.status === 'Done';
+          const tagClass = m.isShoot ? 'd-tag shoot' : (m.critical ? 'd-tag checkpoint' : 'd-tag');
+          const effStartOff = diffDays(shoot, start);
+          const effEndOff = diffDays(shoot, end);
+          const dText = effStartOff === effEndOff
+            ? (effStartOff === 0 ? 'D0' : dLabel(effStartOff))
+            : `${dLabel(effStartOff)}→${dLabel(effEndOff)}`;
+          const activeDateVal = formatISODate(start);
+          const durationDays = effEndOff - effStartOff + 1;
+          const dateCaption = durationDays > 1
+            ? `${formatShortDate(start)}–${formatShortDate(end)} · ${durationDays} 日`
+            : `週${weekdayLabel(start)}`;
+
+          return `
+            <div class="gantt-left-row ${m.critical ? 'critical' : ''} ${isDone ? 'is-done' : ''}">
+              <div class="gantt-task-cell">
+                <div class="gantt-task-body">
+                  <div class="gantt-task-title" title="${escapeHtml(m.title)}">
+                    <span class="gantt-task-name">${escapeHtml(m.title)}</span>
+                  </div>
+                  <div class="gantt-task-meta">
+                    <span class="${tagClass}">${dText}</span>
+                    ${ownerBadge(m.owner)}
+                    ${isAdjusted ? '<span class="adjusted-badge"><span class="adjusted-dot"></span>已調整</span>' : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="gantt-status-cell">
+                <select class="status-select status-${sm.css}" data-status-id="${m.id}" aria-label="${escapeHtml(m.title)} 狀態">
+                  ${STATUSES.map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div class="custom-date-wrap">
+                <div class="custom-date-row">
+                  <input type="date" class="custom-date-input ${isAdjusted ? 'has-custom' : ''}" data-custom-date-id="${m.id}" value="${activeDateVal}" title="${isAdjusted ? '已自訂排期日（點擊修改或按 × 還原）' : '系統自動計算日期（點擊即可調整）'}" />
+                  ${isAdjusted ? `<button type="button" class="custom-clear-btn" data-clear-date-id="${m.id}" title="還原自動計算日期">×</button>` : ''}
+                </div>
+                <span class="gantt-date-sub">${dateCaption}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const rightRowsHtml = MILESTONES.map(m => {
+          const { start, end, isAdjusted } = getMilestoneDates(m);
+          const t = getTaskState(m.id);
+          const sm = statusMeta(t.status);
+          const isDone = t.status === 'Done';
+          const effStartOff = diffDays(shoot, start);
+          const effEndOff = diffDays(shoot, end);
+          const barDays = effEndOff - effStartOff + 1;
+          const barLeftPx = (effStartOff - minOffset) * DAY_W + 3;
+          const barWidthPx = Math.max(barDays * DAY_W - 6, 36);
+          const dShort = effStartOff === effEndOff
+            ? (effStartOff === 0 ? 'D0' : dLabel(effStartOff))
+            : `${dLabel(effStartOff)}→${dLabel(effEndOff)}`;
+          const dateShort = barDays > 1
+            ? `${formatShortDate(start)}–${formatShortDate(end)}`
+            : formatShortDate(start);
+          const barTitle = `${m.title}｜${dShort} (${dateShort})｜${t.status}${isAdjusted ? '（已調整）' : ''}`;
+
+          // Place the bar + label cleanly inside the track; flip label left if near the right edge
+          const nearRightEdge = (effEndOff > maxOffset - 3);
+          const showInsideDate = barDays >= 4;
+          const groupStyle = nearRightEdge
+            ? `right:${(maxOffset - effEndOff) * DAY_W + 3}px;`
+            : `left:${barLeftPx}px;`;
+
+          return `
+            <div class="gantt-track-row ${m.critical ? 'critical' : ''} ${isDone ? 'is-done' : ''}">
+              <div class="gantt-bar-group ${nearRightEdge ? 'align-left' : ''}" style="${groupStyle}" title="${escapeHtml(barTitle)}">
+                <div class="gantt-bar ${m.isShoot ? 'is-shoot' : ''}" style="width:${barWidthPx}px; background:${sm.bar};">
+                  ${showInsideDate ? `${dShort} · ${dateShort}` : dShort}
+                </div>
+                ${showInsideDate ? '' : `<span class="gantt-bar-note">${dateShort}</span>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="gantt-left-pane">
+            <div class="gantt-left-header">
+              <div>里程碑任務</div>
+              <div style="text-align:center;">狀態</div>
+              <div>日期</div>
+            </div>
+            ${leftRowsHtml}
+          </div>
+          <div class="gantt-right-pane" id="gantt-scroll-pane">
+            <div class="gantt-right-inner" style="width:${trackTotalW}px;">
+              <div class="gantt-ruler">${dayHeaders.join('')}</div>
+              <div class="gantt-track-rows">
+                <div class="gantt-shoot-col-bg" style="left:${shootColLeft}px; width:${DAY_W}px;"></div>
+                ${rightRowsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('select[data-status-id]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            setTaskStatus(sel.dataset.statusId, sel.value);
+            showToast(`已更新狀態：${sel.value}`);
+          });
+        });
+
+        container.querySelectorAll('input[data-custom-date-id]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const mId = inp.dataset.customDateId;
+            const milestone = MILESTONES.find(x => x.id === mId);
+            const autoISO = milestone ? formatISODate(getAutoMilestoneDates(milestone).start) : '';
+            if (!inp.value || inp.value === autoISO) {
+              setTaskCustomDate(mId, '');
+              showToast('已回復自動計算日期');
+            } else {
+              setTaskCustomDate(mId, inp.value);
+              showToast(`已調整排期日：${inp.value}`);
+            }
+          });
+        });
+
+        container.querySelectorAll('button[data-clear-date-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTaskCustomDate(btn.dataset.clearDateId, '');
+            showToast('已回復自動計算日期');
+          });
+        });
+      }
+
+      // Bind timeline controls
+      const projNameInput = document.getElementById('proj-name');
+      const anchorDateInput = document.getElementById('anchor-date');
+      const modeLaunchBtn = document.getElementById('mode-launch');
+      const modeShootBtn = document.getElementById('mode-shoot');
+      const anchorDateLabel = document.getElementById('anchor-date-label');
+
+      function syncTimelineControls() {
+        projNameInput.value = state.projectName;
+        anchorDateInput.value = state.anchorDate;
+        modeLaunchBtn.classList.toggle('active', state.anchorMode === 'launch');
+        modeShootBtn.classList.toggle('active', state.anchorMode === 'shoot');
+        anchorDateLabel.textContent = state.anchorMode === 'launch'
+          ? '目標廣告上架日（Launch Date）'
+          : '預計拍攝日（Shoot Date）';
+      }
+
+      projNameInput.addEventListener('input', () => {
+        state.projectName = projNameInput.value;
+        saveState();
+      });
+
+      anchorDateInput.addEventListener('change', () => {
+        if (!anchorDateInput.value) return;
+        state.anchorDate = anchorDateInput.value;
+        saveState();
+        renderTimeline();
+        renderChecklist();
+        if (document.getElementById('tab-calendar').classList.contains('active')) {
+          renderCalendar();
+        }
+      });
+
+      modeLaunchBtn.addEventListener('click', () => {
+        if (state.anchorMode === 'launch') return;
+        const launch = addDays(parseLocalDate(state.anchorDate), 15);
+        state.anchorMode = 'launch';
+        state.anchorDate = formatISODate(launch);
+        saveState();
+        syncTimelineControls();
+        renderTimeline();
+        renderChecklist();
+      });
+
+      modeShootBtn.addEventListener('click', () => {
+        if (state.anchorMode === 'shoot') return;
+        const shoot = addDays(parseLocalDate(state.anchorDate), -15);
+        state.anchorMode = 'shoot';
+        state.anchorDate = formatISODate(shoot);
+        saveState();
+        syncTimelineControls();
+        renderTimeline();
+        renderChecklist();
+      });
+
+      document.getElementById('btn-preset-next-month').addEventListener('click', () => {
+        const d = new Date();
+        const nextMonth = new Date(d.getFullYear(), d.getMonth() + 1, 15);
+        state.anchorMode = 'launch';
+        state.anchorDate = formatISODate(nextMonth);
+        saveState();
+        syncTimelineControls();
+        renderTimeline();
+        renderChecklist();
+        showToast('已設定為下月 15 日上架');
+      });
+
+      document.getElementById('btn-preset-6w').addEventListener('click', () => {
+        const target = addDays(new Date(), 42);
+        state.anchorMode = 'launch';
+        state.anchorDate = formatISODate(target);
+        saveState();
+        syncTimelineControls();
+        renderTimeline();
+        renderChecklist();
+        showToast('已設定為 6 星期後上架');
+      });
+
+      // ---------- Tab 2: Calendar ----------
+      function getEventsByDateMap() {
+        const map = {};
+        MILESTONES.forEach(m => {
+          const { start, end } = getMilestoneDates(m);
+          const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+          while (cur <= end) {
+            const iso = formatISODate(cur);
+            if (!map[iso]) map[iso] = [];
+            map[iso].push({
+              milestone: m,
+              isStart: formatISODate(start) === iso,
+              isEnd: formatISODate(end) === iso
+            });
+            cur.setDate(cur.getDate() + 1);
+          }
+        });
+        return map;
+      }
+
+      function renderCalendar() {
+        const eventsMap = getEventsByDateMap();
+        const grid = document.getElementById('cal-grid');
+        document.getElementById('cal-month-label').textContent = `${calYear} 年 ${calMonth + 1} 月`;
+
+        const dows = ['日', '一', '二', '三', '四', '五', '六'];
+        let html = dows.map(d => `<div class="cal-dow">週${d}</div>`).join('');
+
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startWeekday = firstDay.getDay();
+        const gridStart = addDays(firstDay, -startWeekday);
+        const todayISO = formatISODate(new Date());
+
+        for (let i = 0; i < 42; i++) {
+          const cellDate = addDays(gridStart, i);
+          const iso = formatISODate(cellDate);
+          const isOther = cellDate.getMonth() !== calMonth;
+          const isToday = iso === todayISO;
+          const isSelected = iso === selectedCalISO;
+          const evs = eventsMap[iso] || [];
+
+          const chipsHtml = evs.slice(0, 3).map(e => {
+            const t = getTaskState(e.milestone.id);
+            const sm = statusMeta(t.status);
+            const adj = t.customDate ? '● ' : '';
+            return `<div class="cal-chip" style="background:${sm.bg}; color:${sm.text}; border-left-color:${sm.bar};" title="${escapeHtml(e.milestone.title)}｜${t.status}${t.customDate ? '（已調整）' : ''}">${adj}${escapeHtml(e.milestone.title)}</div>`;
+          }).join('');
+          const moreHtml = evs.length > 3 ? `<div style="font-size:10px; color:var(--text-muted); font-weight:600; padding-left:4px;">+${evs.length - 3} 項</div>` : '';
+
+          html += `
+            <div class="cal-cell ${isOther ? 'other-month' : ''} ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-iso="${iso}">
+              <div class="cal-day-num"><span>${cellDate.getDate()}</span></div>
+              ${chipsHtml}
+              ${moreHtml}
+            </div>
+          `;
+        }
+
+        grid.innerHTML = html;
+        grid.querySelectorAll('.cal-cell').forEach(cell => {
+          cell.addEventListener('click', () => {
+            selectedCalISO = cell.dataset.iso;
+            renderCalendar();
+          });
+        });
+
+        renderCalendarDetail(eventsMap);
+      }
+
+      function renderCalendarDetail(eventsMap) {
+        const d = parseLocalDate(selectedCalISO);
+        document.getElementById('cal-detail-title').textContent = `${formatDisplayDate(d)}（週${weekdayLabel(d)}）`;
+        const evs = eventsMap[selectedCalISO] || [];
+        const body = document.getElementById('cal-detail-body');
+
+        if (!evs.length) {
+          document.getElementById('cal-detail-sub').textContent = '當日未有排定里程碑';
+          body.innerHTML = `<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:13px; background:var(--bg); border-radius:10px; border:1px dashed var(--border-strong);">今日無指定截止項目，可作緩衝或跟進未完成任務。</div>`;
+          return;
+        }
+
+        document.getElementById('cal-detail-sub').textContent = `共有 ${evs.length} 項 SOP 里程碑`;
+        body.innerHTML = evs.map(e => {
+          const m = e.milestone;
+          const t = getTaskState(m.id);
+          const sm = statusMeta(t.status);
+          const dInfo = getMilestoneDates(m);
+          return `
+            <div class="detail-event">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  ${ownerBadge(m.owner)}
+                  ${dInfo.isAdjusted ? '<span class="adjusted-badge"><span class="adjusted-dot"></span>已調整</span>' : ''}
+                </div>
+                <select class="status-select status-${sm.css}" data-cal-status-id="${m.id}" aria-label="${escapeHtml(m.title)} 狀態">
+                  ${STATUSES.map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <h4>${escapeHtml(m.title)}</h4>
+              <p>${escapeHtml(m.desc)}</p>
+              ${dInfo.isAdjusted ? `<p style="margin-top:6px; font-size:11.5px; color:#b45309;">原預計：${formatDisplayDate(dInfo.autoStart)} → 已改為：${formatDisplayDate(dInfo.start)}</p>` : ''}
+              ${t.note ? `<p style="margin-top:6px; font-size:12px; color:var(--primary);">備註：${escapeHtml(t.note)}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        body.querySelectorAll('select[data-cal-status-id]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            setTaskStatus(sel.dataset.calStatusId, sel.value);
+            showToast(`已更新狀態：${sel.value}`);
+          });
+        });
+      }
+
+      document.getElementById('btn-cal-prev').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+      });
+      document.getElementById('btn-cal-next').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      });
+      document.getElementById('btn-cal-shoot').addEventListener('click', () => {
+        const s = getShootDate();
+        calYear = s.getFullYear();
+        calMonth = s.getMonth();
+        selectedCalISO = formatISODate(s);
+        renderCalendar();
+      });
+      document.getElementById('btn-cal-launch').addEventListener('click', () => {
+        const l = addDays(getShootDate(), 15);
+        calYear = l.getFullYear();
+        calMonth = l.getMonth();
+        selectedCalISO = formatISODate(l);
+        renderCalendar();
+      });
+
+      // ---------- Tab 3: Checklist ----------
+      function renderFilterChips() {
+        const ownerWrap = document.getElementById('owner-filters');
+        const ownerKeys = ['全部', ...OWNERS.map(o => o.key)];
+        ownerWrap.innerHTML = ownerKeys.map(k =>
+          `<button class="filter-chip ${ownerFilter === k ? 'active' : ''}" data-owner="${escapeHtml(k)}">${escapeHtml(k)}</button>`
+        ).join('');
+        ownerWrap.querySelectorAll('.filter-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ownerFilter = btn.dataset.owner;
+            renderChecklist();
+          });
+        });
+
+        const statusWrap = document.getElementById('status-filters');
+        const statusKeys = ['全部', ...STATUSES];
+        statusWrap.innerHTML = statusKeys.map(s =>
+          `<button class="filter-chip ${statusFilter === s ? 'active' : ''}" data-status="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+        ).join('');
+        statusWrap.querySelectorAll('.filter-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            statusFilter = btn.dataset.status;
+            renderChecklist();
+          });
+        });
+      }
+
+      function renderChecklist() {
+        renderFilterChips();
+        renderHeaderAndKPIs();
+
+        const doneCount = MILESTONES.filter(m => getTaskState(m.id).status === 'Done').length;
+        const pct = Math.round((doneCount / MILESTONES.length) * 100);
+        document.getElementById('chk-done-count').textContent = doneCount;
+        document.getElementById('chk-total-count').textContent = MILESTONES.length;
+        document.getElementById('chk-pct').textContent = `${pct}%`;
+        document.getElementById('chk-progress-fill').style.width = `${pct}%`;
+
+        const filtered = MILESTONES.filter(m => {
+          const matchOwner = ownerFilter === '全部' || m.owner === ownerFilter;
+          const matchStatus = statusFilter === '全部' || getTaskState(m.id).status === statusFilter;
+          return matchOwner && matchStatus;
+        });
+
+        const tbody = document.getElementById('checklist-tbody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:26px; color:var(--text-muted);">目前篩選條件下沒有任務。</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(m => {
+          const t = getTaskState(m.id);
+          const sm = statusMeta(t.status);
+          const { autoStart, autoEnd, isAdjusted, customDate } = getMilestoneDates(m);
+          const autoDateStr = m.startOffset === m.endOffset
+            ? formatDisplayDate(autoStart)
+            : `${formatShortDate(autoStart)} – ${formatShortDate(autoEnd)}`;
+          const dText = m.startOffset === m.endOffset ? dLabel(m.startOffset) : `${dLabel(m.startOffset)}→${dLabel(m.endOffset)}`;
+          const isDone = t.status === 'Done';
+
+          return `
+            <tr class="${isDone ? 'is-done' : ''}">
+              <td style="text-align:center; vertical-align:middle;">
+                <input type="checkbox" class="task-checkbox" data-chk-check-id="${m.id}" ${isDone ? 'checked' : ''} aria-label="標記 ${escapeHtml(m.title)} 為 Done" />
+              </td>
+              <td><span class="${m.isShoot ? 'd-tag shoot' : (m.critical ? 'd-tag checkpoint' : 'd-tag')}">${dText}</span></td>
+              <td class="mono" style="white-space:nowrap; color:var(--text-secondary);">${autoDateStr}</td>
+              <td>
+                <div class="custom-date-wrap">
+                  <div class="custom-date-row">
+                    <input type="date" class="custom-date-input ${isAdjusted ? 'has-custom' : ''}" data-chk-date-id="${m.id}" value="${customDate}" title="設定實際或自訂排期日" />
+                    ${isAdjusted ? `<button type="button" class="custom-clear-btn" data-chk-clear-date-id="${m.id}" title="清除自訂日期">×</button>` : ''}
+                  </div>
+                  ${isAdjusted ? '<span class="adjusted-badge"><span class="adjusted-dot"></span>已調整</span>' : ''}
+                </div>
+              </td>
+              <td class="task-name-cell">
+                <strong>${escapeHtml(m.title)}</strong>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escapeHtml(m.desc)}</div>
+              </td>
+              <td>${ownerBadge(m.owner)}</td>
+              <td>
+                <select class="status-select status-${sm.css}" data-id="${m.id}">
+                  ${STATUSES.map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <textarea class="note-input" rows="2" placeholder="輸入跟進進度或連結…" data-note-id="${m.id}">${escapeHtml(t.note)}</textarea>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('input[data-chk-check-id]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const nextStatus = cb.checked ? 'Done' : 'To Do';
+            setTaskStatus(cb.dataset.chkCheckId, nextStatus);
+            showToast(`已更新狀態：${nextStatus}`);
+          });
+        });
+
+        tbody.querySelectorAll('.status-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            setTaskStatus(sel.dataset.id, sel.value);
+            showToast(`已更新狀態：${sel.value}`);
+          });
+        });
+
+        tbody.querySelectorAll('input[data-chk-date-id]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            setTaskCustomDate(inp.dataset.chkDateId, inp.value);
+            showToast(inp.value ? `已調整排期日：${inp.value}` : '已回復自動計算日期');
+          });
+        });
+
+        tbody.querySelectorAll('button[data-chk-clear-date-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTaskCustomDate(btn.dataset.chkClearDateId, '');
+            showToast('已回復自動計算日期');
+          });
+        });
+
+        tbody.querySelectorAll('.note-input').forEach(input => {
+          input.addEventListener('input', () => {
+            getTaskState(input.dataset.noteId).note = input.value;
+            saveState();
+          });
+        });
+      }
+
+      document.getElementById('btn-reset-custom-dates').addEventListener('click', resetAllCustomDates);
+      document.getElementById('btn-reset-custom-dates-chk').addEventListener('click', resetAllCustomDates);
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const rows = [
+          ['項目名稱', '相對日', '預計日期', '實際／排期日', '已調整', '階段', '任務名稱', '關鍵要求', '負責人', '狀態', 'PM 備註']
+        ];
+        MILESTONES.forEach(m => {
+          const t = getTaskState(m.id);
+          const { autoStart, autoEnd, isAdjusted, customDate } = getMilestoneDates(m);
+          const autoStr = m.startOffset === m.endOffset ? formatDisplayDate(autoStart) : `${formatDisplayDate(autoStart)} - ${formatDisplayDate(autoEnd)}`;
+          rows.push([
+            state.projectName,
+            dLabel(m.startOffset),
+            autoStr,
+            customDate || '（同預計）',
+            isAdjusted ? '是' : '否',
+            m.phase,
+            m.title,
+            m.desc,
+            m.owner,
+            t.status,
+            t.note
+          ]);
+        });
+        downloadCSV(`GC_SOP_Checklist_${formatISODate(getShootDate())}.csv`, rows);
+        showToast('已匯出 CSV（支援 Excel 繁體中文）');
+      });
+
+      document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+        if (!confirm('確定要重設所有跟進狀態與備註嗎？')) return;
+        state.tasks = {};
+        saveState();
+        renderChecklist();
+        renderTimeline();
+        showToast('已重設跟進清單');
+      });
+
+      // ---------- Tab 4: SOP Interactive Checklist (15 items) ----------
+      const SOP_CHECKS_STORAGE_KEY = 'gc_video_ad_sop_checklist_v1';
+
+      const SOP_CHECKLIST_STAGES = [
+        {
+          id: 'stage1',
+          title: '階段一｜靈感與資料蒐集（5 項）',
+          items: [
+            { id: 's1_1', html: '已參考 Facebook Ad Library 行家廣告' },
+            { id: 's1_2', html: '已閱讀導師資料與 Blueprint' },
+            { id: 's1_3', html: '已翻查公司「廣告資料庫」資料夾' },
+            { id: 's1_4', html: '已參考 Discord <code>#social-media</code> channel' },
+            { id: 's1_5', html: '已參考 WhatsApp「GC 學習台」' }
+          ]
+        },
+        {
+          id: 'stage2',
+          title: '階段二｜寫稿與內部審批（5 項）',
+          items: [
+            { id: 's2_1', html: '已寫齊最少 10 條完整 ad script ＋ 50 個備用 hook' },
+            { id: 's2_2', html: '已按 AIDA 公式撰寫' },
+            { id: 's2_3', html: '每條頭 3 秒具備 Visual Hook（視覺好奇心）' },
+            { id: 's2_4', html: '確認廣告內<strong>絕無直接 sell 課／畀錢</strong>（只引導免費線上分享會）' },
+            { id: 's2_5', html: '已交 Marketing Manager 批改並 pack 好最終拍攝稿' }
+          ]
+        },
+        {
+          id: 'stage3',
+          title: '階段三｜導師審稿、約期與拍攝（3 項）',
+          items: [
+            { id: 's3_1', html: '已於拍攝前<strong>至少早 1 星期（D-7）</strong>發稿予導師審批' },
+            { id: 's3_2', html: '導師確認後已聯絡 <strong>Fanny</strong> 約定拍攝時間，並於拍攝前預發稿予 <strong>攝影師</strong>' },
+            { id: 's3_3', html: '拍攝完成後已將原片＋Script 上傳至指定 <strong>project folder</strong>' }
+          ]
+        },
+        {
+          id: 'stage4',
+          title: '階段四｜剪片、命名與交付（2 項）',
+          items: [
+            { id: 's4_1', html: '已同剪片師確認 <strong>2 星期</strong>完工日，並於 <strong>D+7（第 1 星期）</strong>收回 First Draft' },
+            { id: 's4_2', html: '已建立／更新 project <strong>Video Ad Excel</strong>，嚴禁使用「新影片」命名，每條已配獨立 <strong>Ad Code</strong> 交 Media Buyer' }
+          ]
+        }
+      ];
+
+      const SOP_TOTAL_CHECKS = SOP_CHECKLIST_STAGES.reduce((sum, st) => sum + st.items.length, 0);
+
+      function loadSopChecks() {
+        try {
+          const raw = localStorage.getItem(SOP_CHECKS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) { /* ignore storage errors */ }
+        return {};
+      }
+
+      let sopChecks = loadSopChecks();
+
+      function saveSopChecks() {
+        try {
+          localStorage.setItem(SOP_CHECKS_STORAGE_KEY, JSON.stringify(sopChecks));
+        } catch (e) { /* ignore quota errors */ }
+      }
+
+      function renderSopChecklist() {
+        const stagesEl = document.getElementById('sop-exec-stages');
+        if (!stagesEl) return;
+
+        const doneCount = SOP_CHECKLIST_STAGES.reduce(
+          (sum, st) => sum + st.items.filter(it => Boolean(sopChecks[it.id])).length,
+          0
+        );
+        const pct = SOP_TOTAL_CHECKS ? Math.round((doneCount / SOP_TOTAL_CHECKS) * 100) : 0;
+
+        const counterEl = document.getElementById('sop-exec-counter');
+        if (counterEl) {
+          counterEl.textContent = `已完成 ${doneCount} / ${SOP_TOTAL_CHECKS}`;
+          counterEl.classList.toggle('all-done', doneCount === SOP_TOTAL_CHECKS && SOP_TOTAL_CHECKS > 0);
+        }
+        const fillEl = document.getElementById('sop-exec-progress-fill');
+        if (fillEl) fillEl.style.width = `${pct}%`;
+
+        const summaryTextEl = document.getElementById('tab3-sop-summary-text');
+        if (summaryTextEl) {
+          summaryTextEl.textContent = `SOP 細節核對進度：${doneCount} / ${SOP_TOTAL_CHECKS} 項（點擊前往勾選）`;
+        }
+        const summaryFillEl = document.getElementById('tab3-sop-summary-fill');
+        if (summaryFillEl) summaryFillEl.style.width = `${pct}%`;
+
+        stagesEl.innerHTML = SOP_CHECKLIST_STAGES.map(st => {
+          const stDone = st.items.filter(it => Boolean(sopChecks[it.id])).length;
+          const stAllDone = stDone === st.items.length;
+          return `
+            <div class="sop-stage-box ${stAllDone ? 'stage-done' : ''}">
+              <div class="sop-stage-title">
+                <span>${escapeHtml(st.title)}</span>
+                <span class="sop-stage-count">${stDone} / ${st.items.length}</span>
+              </div>
+              ${st.items.map(it => {
+                const checked = Boolean(sopChecks[it.id]);
+                return `
+                  <label class="sop-chk-item ${checked ? 'is-checked' : ''}">
+                    <input type="checkbox" data-sop-chk-id="${it.id}" ${checked ? 'checked' : ''} />
+                    <span class="sop-chk-label">${it.html}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }).join('');
+
+        stagesEl.querySelectorAll('input[data-sop-chk-id]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            sopChecks[cb.dataset.sopChkId] = cb.checked;
+            saveSopChecks();
+            renderSopChecklist();
+          });
+        });
+      }
+
+      document.getElementById('btn-reset-sop-checklist').addEventListener('click', () => {
+        const hasAny = SOP_CHECKLIST_STAGES.some(st => st.items.some(it => sopChecks[it.id]));
+        if (!hasAny) {
+          showToast('目前沒有已勾選項目需要重設');
+          return;
+        }
+        if (!confirm('確定要重設「SOP 執行核對清單」所有 15 項勾選嗎？')) return;
+        sopChecks = {};
+        saveSopChecks();
+        renderSopChecklist();
+        showToast('已重設 SOP 執行核對清單');
+      });
+
+      document.getElementById('btn-jump-sop-checklist').addEventListener('click', () => {
+        switchTab('sop');
+        const target = document.getElementById('sop-exec-checklist');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // ---------- Tab 4: SOP Search ----------
+      const sopSections = Array.from(document.querySelectorAll('#sop-content .sop-section'));
+      document.getElementById('sop-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        sopSections.forEach(sec => {
+          if (!q) {
+            sec.style.display = '';
+            return;
+          }
+          const matched = sec.textContent.toLowerCase().includes(q);
+          sec.style.display = matched ? '' : 'none';
+        });
+      });
+
+      // ---------- Init ----------
+      renderLegend('timeline-legend');
+      renderLegend('calendar-legend');
+      syncTimelineControls();
+      renderTimeline();
+      renderChecklist();
+      renderSopChecklist();
+    })();
+  </script>
+</body>
+</html>
