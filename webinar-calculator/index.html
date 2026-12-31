@@ -2876,9 +2876,9 @@
             const hasLpv = m.lpv > 0 && m.clicks > 0;
             const bouncePct = hasLpv ? Math.max(0, 100 - m.rates.lpvrate) : 0;
             const lpvNote = hasLpv
-              ? `LPV 到頁 ${m.rates.lpvrate.toFixed(1)}% · 跳出 ${bouncePct.toFixed(1)}%`
-              : `LPV 到頁 —`;
-            svg += `<text x="${midX}" y="${boxY + 70}" text-anchor="middle" font-size="8.4" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${lpvNote}</text>`;
+              ? `Landing Page 流量 ${m.rates.lpvrate.toFixed(1)}% · 跳出 ${bouncePct.toFixed(1)}%`
+              : `Landing Page 流量 —`;
+            svg += `<text x="${midX}" y="${boxY + 70}" text-anchor="middle" font-size="7.4" font-weight="600" fill="#64748b" style="font-variant-numeric:tabular-nums;">${lpvNote}</text>`;
           }
         }
 
